@@ -1,0 +1,19 @@
+{
+  "default_route": "local",
+  "models": [
+    {
+      "id": "local",
+      "label": "本机 Ollama",
+      "base_url": "http://127.1:11434/v1",
+      "model": "qwen3:8b"
+    },
+    {
+      "id": "hosted",
+      "label": "DeepSeek",
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash",
+      "key_env": "DEEPSEEK_API_KEY"
+    }
+  ],
+  "seat_routes": {"socrates": "hosted", "senior-pm": "local"}
+}

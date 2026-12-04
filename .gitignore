@@ -1,0 +1,7 @@
+/data/
+/.env
+/config.json
+/node_modules/
+/dist/
+__pycache__/
+*.py[cod]

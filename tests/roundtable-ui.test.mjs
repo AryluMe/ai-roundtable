@@ -1,0 +1,114 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import ts from "typescript";
+
+async function importSource(file) {
+  const source = await readFile(new URL(file, import.meta.url), "utf8");
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+}
+
+const {
+  appendMentionDraft,
+  applySquadPreset,
+  buildEssenceText,
+  buildSessionMarkdown,
+  detectTurnInteractions,
+  extractStageConflicts,
+  extractStageConsensuses,
+  groupMessagesByRound,
+  resolveFullPreviewThesis,
+  syncSeatsWithRoutes,
+  togglePresetSeat,
+  validateDraftInput,
+} = await importSource("../src/ai-council-model.ts");
+const { COUNCIL_DEMO_SAMPLE: demo, COUNCIL_MODE_GUIDE: modes, COUNCIL_QUICK_STARTERS: starters } =
+  await importSource("../src/council-demo-sample.ts");
+
+const approved = [
+  "socrates", "zhuangzi", "nietzsche", "kant", "first-principles", "pragmatism",
+  "elon-musk", "andrej-karpathy", "jensen-huang", "jeff-dean", "ilya-sutskever",
+  "demis-hassabis", "dario-amodei", "john-carmack",
+  "pragmatic-investor", "senior-pm", "frontline-worker",
+];
+const presets = demo.participants.map(({ preset_id, name, lens }) => ({ id: preset_id, name, lens, prompt: lens }));
+const routes = [{ id: "default" }, { id: "alternate" }];
+const squad = { preset_ids: presets.map((preset) => preset.id) };
+
+test("sample and all four starters reference registered public personas", () => {
+  assert.equal(new Set(modes.map((mode) => mode.id)).size, 4);
+  assert.deepEqual(demo.participants.map((item) => item.preset_id), approved.slice(-3));
+  assert.equal(starters.length, 4);
+  assert(starters.every((starter) => starter.presetIds.every((id) => approved.includes(id))));
+  assert(demo.messages.every((message) => demo.participants.some((seat) => seat.id === message.speaker_id)));
+  assert.deepEqual(groupMessagesByRound(demo.messages).map(({ roundNo, items }) => [roundNo, items.length]), [[1, 3], [2, 3]]);
+});
+
+test("demo produces both structured clashes and active consensus focus", () => {
+  const conflicts = extractStageConflicts(demo);
+  const consensuses = extractStageConsensuses(demo);
+  assert.equal(conflicts.length, 2);
+  assert.equal(consensuses.length, 3);
+  assert(conflicts.every(({ left, right }) => left.speakerIds.length && right.speakerIds.length));
+  const interactions = new Set(demo.messages.map((message) => detectTurnInteractions(message, demo.participants)?.kind));
+  assert(interactions.has("clash"));
+  assert(interactions.has("echo"));
+});
+
+test("a preview retains its full thesis and its full final source paragraph", () => {
+  const message = demo.messages[0];
+  const preview = resolveFullPreviewThesis(message);
+  assert(preview.thesis.startsWith("期权先按零入账"));
+  assert(preview.blocks.length >= 2);
+  const originalLastParagraph = message.content.split("\n\n").at(-1);
+  assert(JSON.stringify(preview.blocks).includes(originalLastParagraph));
+});
+
+test("reply mention appends to existing draft and repeats do not duplicate", () => {
+  const initial = "我想核对现金流。";
+  const mention = appendMentionDraft(initial, "冷酷投资人");
+  assert.equal(mention, "我想核对现金流。 @冷酷投资人 ");
+  assert.equal(appendMentionDraft(mention, "冷酷投资人"), mention);
+});
+
+test("configured model assignment applies to presets and skips removed routes", () => {
+  const seatRoutes = { "frontline-worker": "alternate" };
+  const seats = applySquadPreset(squad, presets, routes, 6, seatRoutes);
+  assert.deepEqual(seats.map((seat) => seat.route_id), ["default", "default", "alternate"]);
+  assert.equal(togglePresetSeat([], presets[2], routes, 6, seatRoutes)[0].route_id, "alternate");
+  const explicit = [{ ...seats[2], route_id: "default" }];
+  assert.equal(syncSeatsWithRoutes(explicit, routes, seatRoutes)[0].route_id, "default");
+  assert.equal(syncSeatsWithRoutes([seats[2]], [routes[0]], seatRoutes)[0].route_id, "default");
+  assert.equal(syncSeatsWithRoutes([seats[2]], [], seatRoutes)[0].route_id, "");
+});
+
+test("draft validation accepts two to six seats and requires a configured model", () => {
+  const seats = Array.from({ length: 6 }, (_, index) => ({ name: `角色 ${index}`, prompt: "模拟视角" }));
+  const draft = {
+    topic: "议题",
+    context: "",
+    ready: true,
+    maxRounds: 4,
+    seats,
+    limits: {
+      min_participants: 2, max_participants: 6, min_rounds: 1, max_rounds: 4,
+      max_topic_chars: 100, max_context_chars: 100,
+    },
+  };
+  assert.equal(validateDraftInput(draft), null);
+  assert.equal(validateDraftInput({ ...draft, seats: seats.slice(0, 2) }), null);
+  assert.match(validateDraftInput({ ...draft, ready: false }), /配置模型/);
+  assert.match(validateDraftInput({ ...draft, maxRounds: 5 }), /1–4/);
+  assert.match(validateDraftInput({ ...draft, seats: seats.slice(0, 1) }), /2–6/);
+});
+
+test("Markdown includes transcripts and copying highlights includes both positions", () => {
+  assert(buildSessionMarkdown(demo).includes(demo.messages[0].content));
+  const essence = buildEssenceText(demo);
+  const clash = demo.summary.divergences[0];
+  assert(essence.includes(clash.sides[0].stance));
+  assert(essence.includes(clash.sides[1].stance));
+});
