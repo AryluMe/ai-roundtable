@@ -1,107 +1,122 @@
-<h1 align="center">AI 圆桌讨论室</h1>
+<h1 align="center">AI 圆桌讨论室 · AI Roundtable</h1>
 
 <p align="center">
-同一个问题，听腻了四平八稳的回答？把苏格拉底、庄子、马斯克和卡帕西拉到一张立体圆桌上，让他们当面挑刺。你也能入座，直接 @ 任何一席追问。
+问单个 AI 久了就会发现，它太爱哄着你说话了，哪怕让它挑刺，最后也总要端水收尾。<br>
+所以我做了张立体圆桌，把苏格拉底、庄子、马斯克、卡帕西拉到一块儿当面互怼，顺手也给你留了个座位。
 </p>
 
 <p align="center">
-<kbd>MIT</kbd> &nbsp; <kbd>Zero Python Deps</kbd> &nbsp; <kbd>OpenAI-Compatible &amp; Ollama</kbd> &nbsp; <kbd>Free Interactive Demo</kbd>
+<kbd>MIT</kbd> &nbsp; <kbd>零第三方 Python 依赖</kbd> &nbsp; <kbd>支持 OpenAI 兼容接口 &amp; Ollama</kbd> &nbsp; <kbd>没 Key 也能先玩样片</kbd>
 </p>
-
-<p align="center"><strong>为什么我们一不上班就会焦虑？</strong> 庄子和马斯克先吵了起来。</p>
 
 <p align="center">
-<a href="docs/screenshots/01-roundtable-clash.png"><img src="docs/screenshots/01-roundtable-clash.png" alt="为什么我们一不上班就会焦虑？庄子与马斯克在四席陶瓷圆桌交锋，下方展示分歧速览。" width="1100"></a>
+<a href="docs/screenshots/01-roundtable-clash.png"><img src="docs/screenshots/01-roundtable-clash.png" alt="为什么我们一不上班就会焦虑？庄子与马斯克在四席陶瓷圆桌交锋" width="1100"></a><br>
+<sub>内置演示局：《为什么我们一不上班就会焦虑？》庄子和马斯克刚坐下就先杠起来了</sub>
 </p>
 
-<p align="center"><a href="#三步开局">三步开局，免 Key 试玩</a> · <a href="#配置模型">接入自己的模型</a></p>
+<p align="center"><a href="#3-分钟跑起来没-key-也能先逛">3 分钟本地跑起来</a> · <a href="#接上自己的模型">接 DeepSeek / Ollama</a> · <a href="#说明与边界">说明与边界</a></p>
 
-## 能玩出什么火花？
+---
 
-| 一键上桌 | 他们会在哪儿吵起来？ |
-| --- | --- |
-| **不上班焦虑局** · 辩论 | 「不用打卡，为什么反而慌？」庄子想把评分表揉了，马斯克想用修椅子做个对照。苏格拉底追问谁在打分，一线打工人把房租账单放到桌上。 |
-| **AGI 造神辩论局** · 辩论 | 「AGI 真会来，还是科技圈的一场造神？」马斯克、卡帕西和伊利亚各拿一个证据，苏格拉底先让他们说清楚怎样才算 AGI。 |
-| **AI 时代红队局** · 红队找茬 | 「我们高估了哪项不可替代的能力？」黄仁勋、卡帕西、约翰·卡马克和资深产品经理挑一项工作拆给你看，模型能做到哪一步，出了错又该谁接手。 |
-| **社区老书店脑洞局** · 创意碰撞 | 「70 平米老书店快倒闭，怎么让年轻人周末还想来？」庄子和尼采拆掉旧想法，资深产品经理找回访理由，冷酷投资人问两个周末能试出什么。 |
+## 这张桌子能聊出什么火花？
 
-「不上班焦虑局」已内置完整两轮。其余题目可一键填入议题、背景和席位，接入模型后开聊。
+开局直接内置了几个挺上头的跨界局，点一下就能自动填好题目、背景和席位：
 
-## 一张桌子，六种玩法
+| 开局模板 | 桌上坐了谁 | 上桌之后会发生什么 |
+| --- | --- | --- |
+| **不上班焦虑局**（辩论 · 已内置完整两轮样片） | 苏格拉底、庄子、马斯克、一线打工人 | 庄子说发条拧久了松一寸你就以为表坏了，马斯克反驳大脑没目标本来就会慌，苏格拉底追问谁替你定的及格线，打工人直接把房租账单拍桌上。 |
+| **AGI 造神辩论局**（辩论） | 马斯克、卡帕西、伊利亚、苏格拉底 | 三位科技圈主角各自拿工程和算力证据互拆，苏格拉底先让他们把“什么才算 AGI”讲明白再吵。 |
+| **AI 时代红队局**（红队找茬） | 黄仁勋、卡帕西、约翰·卡马克、资深产品经理 | 专门拿来做压力测试：挑一项你觉得稳了的能力拆到底，看看模型能做到哪一步、真翻车了谁接盘。 |
+| **社区老书店脑洞局**（创意碰撞） | 庄子、尼采、资深产品经理、冷酷投资人 | 70 平快倒闭的老书店怎么救？哲学家拆掉老思路，产品经理找回访理由，投资人现场算两个周末能不能试出结果。 |
 
-### 立体圆桌 · 看清谁在跟谁交锋
+其中**「不上班焦虑局」**已经做成零 Key 可点交互样片，跑起来就能直接点开圆桌、看分歧弧线、切深色总结，不用先填任何账号。
 
-在样片里点开分歧弧线，桌心会切换到该组争点，下面展开双方观点。切到「共识」看绿色连线，或打开独立悬浮窗。手机端是竖椭圆，点席位同样能打开速览、跳到全文。[查看庄子与马斯克的分歧](docs/screenshots/01-roundtable-clash.png)
+---
 
-[![手机端四席竖椭圆圆桌](docs/screenshots/06-mobile-roundtable.png)](docs/screenshots/06-mobile-roundtable.png)
+## 平时自己玩，最爽的几个地方
 
-### 主持人 · 开场留白，收场追到卡点
+### 1. 谁跟谁在吵，一眼看圆桌就行
+聊长了最烦翻几千字记录找重点。点一下顶上的「分歧」，桌上直接拉出红蓝弧线标出交锋双方，桌心跟着切焦点、下面展开精简对照；切到「共识」能看绿色连线。翻正文时右下角还有独立悬浮圆桌窗，手机端也会自动排成竖椭圆。
 
-主持人先请各席拿出解释、例子和反例，再让席位回应彼此。总结把双方论点并排，并追问一个可以分开两种解释的问题。
+<p align="center">
+<a href="docs/screenshots/06-mobile-roundtable.png"><img src="docs/screenshots/06-mobile-roundtable.png" alt="手机端竖椭圆圆桌与绿色共识连线" width="280"></a>
+</p>
 
-[![深色主持总结：庄子对马斯克、苏格拉底对一线打工人](docs/screenshots/02-moderator-vs-summary.png)](docs/screenshots/02-moderator-vs-summary.png)
+### 2. 主持人开场不带节奏，收场直接摆 VS 擂台
+主持人先给开放切口让各席独立破题，后面再互相点名反驳。收场不是敷衍写一段“综上所述”，而是把吵得最凶的矛盾排成左右 **VS 擂台**，底下直接标出「真正卡点」和留给你的问题。
 
-### 角色库与蒸馏 · 一张桌坐得下几种脑回路
+<p align="center">
+<a href="docs/screenshots/02-moderator-vs-summary.png"><img src="docs/screenshots/02-moderator-vs-summary.png" alt="深色黑曜石主持人总结与两组 VS 擂台" width="960"></a>
+</p>
 
-哲学圆桌、科技与工程、现实与产品共 17 席。你可以从 4 套顾问团开局，也可以在「角色蒸馏」填入人物与关注点，编辑生成的思考框架、表达习惯和盲点，再存到「我的蒸馏」。
+### 3. 每个座位都能混搭不同模型
+你可以让苏格拉底跑 DeepSeek、庄子跑电脑上免费的本地 Ollama，主持人再单配一个模型，看不同大模型套上不同脑回路之后谁能说服谁。懒得折腾也行，只填一个模型，全桌和主持人自动共用。
 
-[![角色蒸馏表单：以查理·芒格的公开思想为例](docs/screenshots/05-persona-distill.png)](docs/screenshots/05-persona-distill.png)
+<p align="center">
+<a href="docs/screenshots/03-compose-arena.png"><img src="docs/screenshots/03-compose-arena.png" alt="选席、顾问团与各席独立模型配置" width="960"></a>
+</p>
 
-### 混搭模型 · 给每席分配自己的模型
+### 4. 四种模式、轮次深度随便调，手痒了随时入座插话
+支持**辩论 / 决策 / 红队找茬 / 创意碰撞**四种模式，1 到 4 轮、极速 / 均衡 / 深度三档自由选。想看戏就旁观，看到哪句不服气就切「圆桌共聊」坐上桌，点一下卡片上的 **`@ 回复`** 直接带对象追问，原本写了一半的草稿也不会丢。长发言默认收成精简速览，想看推理过程点开「查看思考」就行。
 
-给苏格拉底分配 DeepSeek，让庄子接本机 Ollama，主持人再选一条路由。也可以只配一个模型，让全桌共用。图中用本地配置演示模型分配控件。
+<p align="center">
+<a href="docs/screenshots/04-turns-and-opening.png"><img src="docs/screenshots/04-turns-and-opening.png" alt="主持人中立开场、角色交锋徽标与查看思考" width="960"></a>
+</p>
 
-[![选席、顾问团、角色分组与各席模型选择](docs/screenshots/03-compose-arena.png)](docs/screenshots/03-compose-arena.png)
+### 5. 内置 17 个视角，不够玩还能现场「蒸馏」新角色
+内置哲学圆桌、科技与工程、现实与产品三组共 17 个视角，以及 4 套一键顾问团。想把查理·芒格或者任何你喜欢的思考视角拉上桌？点开「角色蒸馏」，填上名字和关注点，现场生成思考框架、说话习惯和盲点，微调完存进本地就能随时上桌。
 
-### 轮到你 · 真人入座和点名追问
+<p align="center">
+<a href="docs/screenshots/05-persona-distill.png"><img src="docs/screenshots/05-persona-distill.png" alt="以查理·芒格为例的站内角色蒸馏表单" width="960"></a>
+</p>
 
-可选辩论、决策、红队找茬、创意碰撞，搭配 1–4 轮和极速、均衡、深度三档。想听完整辩论就旁观，想插话就切到「圆桌共聊」。看到不服的观点，点「@ 回复」带上对象，原有草稿会保留。
+### 6. 带素材上桌，聊完也能干净带走
+- 可以贴公开网页链接抽正文、上传文本文件，配好对应服务后也能识图或开联网查资料；
+- 支持多会议室并行、随时暂停和断点续跑，某个席位网络抽风可以单席重试；
+- 散会后一键复制精华总结、导出 Markdown，或者生成可随时撤回的只读静态分享页。
 
-[![中立开场、交锋和呼应徽标、查看思考与 @ 回复](docs/screenshots/04-turns-and-opening.png)](docs/screenshots/04-turns-and-opening.png)
+---
 
-### 带资料来 · 把讨论结果带走
+## 3 分钟跑起来（没 Key 也能先逛）
 
-粘贴公开网页、上传文本，配好相应服务后还可识图或联网检索。讨论可暂停、续跑及重试失败席位。收场后，从「分享导出」复制精华或 Markdown，也能生成可撤回的静态快照。[查看开局设置](docs/screenshots/03-compose-arena.png) · [查看总结](docs/screenshots/02-moderator-vs-summary.png)
+环境要求：Python 3.11+、Node.js 22.12+、npm。后端只用 Python 标准库，**不需要 `pip install` 任何依赖**。
 
-## 三步开局
+```sh
+# 1. 拉下代码
+git clone https://github.com/AryluMe/ai-roundtable.git
+cd ai-roundtable
 
-需要 Python 3.11+、Node.js 22.12+ 和 npm。
+# 2. 构建前端
+npm ci
+npm run build
 
-1. 获取源码。
+# 3. 启动本地服务
+python server.py
+```
 
-   ```sh
-   git clone https://github.com/AryluMe/ai-roundtable.git
-   cd ai-roundtable
-   ```
+启动后浏览器打开终端打印出的本机地址（默认端口 `8765`），点右上角**「精选演示样片」**就能免配置直接玩上面那局不上班焦虑局。
 
-2. 安装前端依赖并构建。
+> 端口默认 `8765`，可用 `--host`、`--port` 或环境变量 `HOST`、`PORT` 修改；本地 SQLite 数据默认放在 `data/`，可用 `ROUNDTABLE_DATA_DIR` 改路径。
 
-   ```sh
-   npm ci
-   npm run build
-   ```
+---
 
-3. 启动，打开[本机圆桌](http://127.1:8765)，点「精选演示样片」。试玩无需模型配置。
+## 接上自己的模型
 
-   ```sh
-   python server.py
-   ```
+把 `.env.example` 复制一份改名为 `.env`，填好配置重启 `python server.py` 就能开自己的新局。
 
-服务默认监听 IPv4 回环地址的 `8765` 端口。`127.1` 是回环地址短写。可用 `--host`、`--port` 或 `HOST`、`PORT` 修改绑定，`ROUNDTABLE_DATA_DIR` 可修改默认数据目录。
-
-## 配置模型
-
-把 `.env.example` 复制为 `.env`，写入配置后重启服务。填一个模型，主持人与所有席位即可共用。
-
-**DeepSeek**（补上你的 Key）
+### 方式 A：接 DeepSeek（或其他 OpenAI 兼容接口）
 
 ```dotenv
-OPENAI_API_KEY=
+OPENAI_API_KEY=你的Key
 OPENAI_BASE_URL=https://api.deepseek.com/v1
 DEFAULT_MODEL=deepseek-flash
 ```
 
-**本机 Ollama**（先执行 `ollama pull qwen3:8b`，启动 Ollama 服务）
+OpenAI、OpenRouter、硅基流动、火山方舟、阿里百炼等支持 Chat Completions 的服务都可以直接填对应的 HTTPS Base URL 和模型名（也兼容 `OPENAI_API_BASE`、`OPENAI_MODEL`）。
+
+### 方式 B：接电脑上免费的本地 Ollama
+
+先拉一个本地模型（例如 `ollama pull qwen3:8b`）并启动 Ollama，将 `OPENAI_BASE_URL` 指向你的本机 Ollama 兼容接口（默认 `11434` 端口 `/v1`，完整示例见 `config.example.json`）：
 
 ```dotenv
 OPENAI_API_KEY=
@@ -109,19 +124,31 @@ OPENAI_BASE_URL=http://127.1:11434/v1
 DEFAULT_MODEL=qwen3:8b
 ```
 
-**多模型混搭**：把 `config.example.json` 复制为 `config.json`。模板默认使用本机 Ollama，把苏格拉底分配到 DeepSeek，把资深产品经理分配到本机模型。给远端路由设置 `key_env` 引用的变量，例如 `DEEPSEEK_API_KEY`。开局也能手动切换任一席位和主持人的模型。
+### 方式 C：多模型混搭（每席单独选模型）
 
-其他服务可填入支持 OpenAI Chat Completions 的 HTTPS Base URL 与模型 ID。`OPENAI_API_BASE` 和 `OPENAI_MODEL` 也可用作别名。[DeepSeek 模型文档](https://api-docs.deepseek.com/quick_start/pricing/) · [Ollama 兼容接口文档](https://docs.ollama.com/api/openai-compatibility)
+把 `config.example.json` 复制为 `config.json`，按模板配好多个路由和对应的 `key_env`（比如把 `DEEPSEEK_API_KEY` 填进 `.env`），开局就能在面板里给每个座位和主持人分别指定不同模型。
 
-## 透明边界
+---
 
-- **样片**是手写合成内容。「查看思考」展示样片里的推演说明。内置人物与自定义蒸馏席位均基于公开资料提炼的模拟思考框架视角，不代表人物本人观点。
-- **模型与数据**：会议、快照和蒸馏角色保存在本机 SQLite。发起模型请求时，相关议题、素材和对话会发送给所选模型服务。云端模型和检索可能收费。
-- **可选能力**：公开网页提取支持可直接读取的文本页面。联网检索需配置 `TAVILY_API_KEY` 并打开开关。图片识读需将 `ROUNDTABLE_VISION_ROUTE` 指向支持图片输入的路由。配置不可用时，页面会给出提示。
-- **分享**：链接由本机服务托管，读者需要能访问此地址。默认供本机单用户使用。开放给其他设备前，请通过可信私网或带身份验证的代理限制访问。
+## 说明与边界
+
+- **本地保存**：会议记录、自定义角色和分享快照都存在你本机的 SQLite 数据库里。真正发起讨论时，议题、素材和对话上下文会发往你选的模型接口；云端模型及可选服务按对应服务商计费。
+- **可选能力**：网页提取仅读取无需登录的公开文本页面；联网检索需在 `.env` 配置 `TAVILY_API_KEY` 并在当场手动打开开关；图片识读需将 `ROUNDTABLE_VISION_ROUTE` 指向支持视觉输入的模型路由。未配置时页面会明示，不会静默切接口。
+- **角色与样片**：内置「不上班焦虑局」是手写合成的交互样片；所有内置人物与蒸馏席位均基于公开资料提炼的模拟思考视角，不代表人物本人观点，模型输出仍需自行核对。
+- **部署安全**：默认面向本机单用户使用；只读分享页由本机服务托管。如需暴露到局域网或公网，请套在可信私网或带鉴权的反向代理后面。
+
+---
+
+## 开发测试
+
+```sh
+python -m unittest discover -s tests
+node --test
+npm run build
+```
 
 ## English Summary
 
-AI Roundtable is a self-hosted discussion room for two to six AI perspectives, with optional human participation. Switch between clashes and consensus on a visual table, assign different OpenAI-compatible models or Ollama to individual seats, and export the discussion to Markdown. The scripted interactive sample needs no key. The Python server uses only the standard library.
+**AI Roundtable** is a self-hosted multi-perspective AI discussion room (2–6 seats plus optional human participation). Instead of a single polite chat box, watch different personas challenge each other on a visual roundtable, inspect clashes and consensus, assign different OpenAI-compatible models or local Ollama per seat, distill new custom personas, and export Markdown summaries. The Python backend uses only the standard library, and the built-in interactive demo works without any API key.
 
 [MIT License](LICENSE)
