@@ -276,7 +276,7 @@ function getSeatSlots(count: number, isMobile: boolean, isCompose: boolean): Sea
 function getArenaHeightPx(count: number, isMobile: boolean, isCompose: boolean): number {
   if (!isMobile) {
     if (isCompose) return count >= 5 ? 416 : 380;
-    return count >= 5 ? 644 : 566;
+    return count >= 5 ? 644 : 466;
   }
   if (isCompose) return count >= 5 ? 444 : 368;
   if (count <= 2) return 444;
@@ -1630,6 +1630,7 @@ export function CouncilRoundtableStage(props: CouncilRoundtableStageProps) {
                     key={conf.id}
                     type="button"
                     role="tab"
+                    aria-label={`分歧 ${String(idx + 1).padStart(2, "0")}：${conf.title}`}
                     aria-selected={isActive}
                     className={`ai-council-conflict-pill is-conflict${isActive ? " is-active" : ""}`}
                     onClick={() => {
@@ -1643,7 +1644,8 @@ export function CouncilRoundtableStage(props: CouncilRoundtableStageProps) {
                   >
                     <Zap size={12} aria-hidden="true" />
                     <span>
-                      分歧 {String(idx + 1).padStart(2, "0")}：{conf.title}
+                      分歧 {String(idx + 1).padStart(2, "0")}
+                      <span className="ai-council-conflict-pill-topic">：{conf.title}</span>
                     </span>
                   </button>
                 );

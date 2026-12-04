@@ -1,9 +1,11 @@
 {
   "name": "ai-roundtable",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20.19" },
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "build": "tsc --noEmit && vite build"
   },

@@ -130,7 +130,11 @@ export function CouncilSeatPickerDialog({
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Content aria-describedby={undefined} className="ai-council-distill-dialog ai-council-picker-dialog" maxWidth="640px">
+      <Dialog.Content
+        aria-describedby={undefined}
+        className="ai-council-distill-dialog ai-council-picker-dialog"
+        maxWidth={modelsOpen && routes.length > 0 ? "900px" : "640px"}
+      >
         <div className="ai-council-distill-head">
           <Dialog.Title size="4" mb="0">
             选择圆桌席位（{seats.length}/{limits.max_participants}）
@@ -142,7 +146,7 @@ export function CouncilSeatPickerDialog({
           </Dialog.Close>
         </div>
 
-        <div className="ai-council-picker-scroll">
+        <div className={`ai-council-picker-scroll${modelsOpen && routes.length > 0 ? " with-models" : ""}`}>
           {squads.length > 0 && (
             <div className="ai-council-squad-bar" role="group" aria-label="一键预设组合">
               {squads.map((squad) => {
@@ -165,7 +169,9 @@ export function CouncilSeatPickerDialog({
           <div className="ai-council-group-tabs" role="tablist" aria-label="席位分组">
             {groups.map((grp) => {
               const active = activeGroup === grp.id;
-              const count = grp.id === "custom" ? customPersonas.length : 0;
+              const count = grp.id === "custom"
+                ? customPersonas.length
+                : presets.filter((preset) => (preset.group ?? "philosophy") === grp.id).length;
               return (
                 <button
                   key={grp.id}
@@ -176,7 +182,7 @@ export function CouncilSeatPickerDialog({
                   onClick={() => setActiveGroup(grp.id)}
                 >
                   <span>{grp.label}</span>
-                  {grp.id === "custom" && count > 0 && (
+                  {count > 0 && (
                     <span className="ai-council-group-count">{count}</span>
                   )}
                 </button>
@@ -348,7 +354,7 @@ export function CouncilSeatPickerDialog({
           )}
 
           {modelsOpen && routes.length > 0 && (
-            <div className="ai-council-tuning-panel">
+            <div className="ai-council-tuning-panel" role="group" aria-label="席位与模型">
               {seats.map((seat, idx) => (
                 <div key={seat.key} className="ai-council-seat-row">
                   <div className="ai-council-seat-title">

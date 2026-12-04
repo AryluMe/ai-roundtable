@@ -40,11 +40,22 @@ const squad = { preset_ids: presets.map((preset) => preset.id) };
 
 test("sample and all four starters reference registered public personas", () => {
   assert.equal(new Set(modes.map((mode) => mode.id)).size, 4);
-  assert.deepEqual(demo.participants.map((item) => item.preset_id), approved.slice(-3));
+  assert.equal(demo.topic, "为什么我们一不上班就会焦虑？");
+  assert.deepEqual(demo.participants.map((item) => item.preset_id), ["socrates", "zhuangzi", "elon-musk", "frontline-worker"]);
+  assert.deepEqual(starters[0].presetIds, demo.participants.map((item) => item.preset_id));
   assert.equal(starters.length, 4);
-  assert(starters.every((starter) => starter.presetIds.every((id) => approved.includes(id))));
-  assert(demo.messages.every((message) => demo.participants.some((seat) => seat.id === message.speaker_id)));
-  assert.deepEqual(groupMessagesByRound(demo.messages).map(({ roundNo, items }) => [roundNo, items.length]), [[1, 3], [2, 3]]);
+  assert.deepEqual(starters.map((starter) => starter.mode), ["debate", "debate", "redteam", "brainstorm"]);
+  assert(starters.every((starter) => starter.presetIds.length === 4 && starter.presetIds.every((id) => approved.includes(id))));
+  const rounds = groupMessagesByRound(demo.messages);
+  assert.deepEqual(rounds.map(({ roundNo, items }) => [roundNo, items.length]), [[1, 4], [2, 4]]);
+  for (const { items } of rounds) {
+    assert.deepEqual(items.map((item) => item.speaker_id), demo.participants.map((seat) => seat.id));
+    for (const turn of items) {
+      assert(turn.reasoning?.startsWith("样片推演"));
+      assert(demo.participants.some((seat) => seat.name === turn.reply_to_speaker_name && seat.id !== turn.speaker_id));
+      assert(turn.content.includes(`@${turn.reply_to_speaker_name}`));
+    }
+  }
 });
 
 test("demo produces both structured clashes and active consensus focus", () => {
@@ -52,6 +63,9 @@ test("demo produces both structured clashes and active consensus focus", () => {
   const consensuses = extractStageConsensuses(demo);
   assert.equal(conflicts.length, 2);
   assert.equal(consensuses.length, 3);
+  assert.equal(demo.summary.questions.length, 3);
+  assert.deepEqual(demo.summary.divergences.map(({ sides }) => sides.map(({ speakers }) => speakers[0])),
+    [["庄子", "马斯克"], ["苏格拉底", "一线打工人"]]);
   assert(conflicts.every(({ left, right }) => left.speakerIds.length && right.speakerIds.length));
   const interactions = new Set(demo.messages.map((message) => detectTurnInteractions(message, demo.participants)?.kind));
   assert(interactions.has("clash"));
@@ -61,28 +75,28 @@ test("demo produces both structured clashes and active consensus focus", () => {
 test("a preview retains its full thesis and its full final source paragraph", () => {
   const message = demo.messages[0];
   const preview = resolveFullPreviewThesis(message);
-  assert(preview.thesis.startsWith("期权先按零入账"));
+  assert(preview.thesis.startsWith("打卡机替你评了太久的分"));
   assert(preview.blocks.length >= 2);
   const originalLastParagraph = message.content.split("\n\n").at(-1);
   assert(JSON.stringify(preview.blocks).includes(originalLastParagraph));
 });
 
 test("reply mention appends to existing draft and repeats do not duplicate", () => {
-  const initial = "我想核对现金流。";
-  const mention = appendMentionDraft(initial, "冷酷投资人");
-  assert.equal(mention, "我想核对现金流。 @冷酷投资人 ");
-  assert.equal(appendMentionDraft(mention, "冷酷投资人"), mention);
+  const initial = "忙和闲都要定目标吗？";
+  const mention = appendMentionDraft(initial, "庄子");
+  assert.equal(mention, "忙和闲都要定目标吗？ @庄子 ");
+  assert.equal(appendMentionDraft(mention, "庄子"), mention);
 });
 
 test("configured model assignment applies to presets and skips removed routes", () => {
   const seatRoutes = { "frontline-worker": "alternate" };
   const seats = applySquadPreset(squad, presets, routes, 6, seatRoutes);
-  assert.deepEqual(seats.map((seat) => seat.route_id), ["default", "default", "alternate"]);
-  assert.equal(togglePresetSeat([], presets[2], routes, 6, seatRoutes)[0].route_id, "alternate");
-  const explicit = [{ ...seats[2], route_id: "default" }];
+  assert.deepEqual(seats.map((seat) => seat.route_id), ["default", "default", "default", "alternate"]);
+  assert.equal(togglePresetSeat([], presets[3], routes, 6, seatRoutes)[0].route_id, "alternate");
+  const explicit = [{ ...seats[3], route_id: "default" }];
   assert.equal(syncSeatsWithRoutes(explicit, routes, seatRoutes)[0].route_id, "default");
-  assert.equal(syncSeatsWithRoutes([seats[2]], [routes[0]], seatRoutes)[0].route_id, "default");
-  assert.equal(syncSeatsWithRoutes([seats[2]], [], seatRoutes)[0].route_id, "");
+  assert.equal(syncSeatsWithRoutes([seats[3]], [routes[0]], seatRoutes)[0].route_id, "default");
+  assert.equal(syncSeatsWithRoutes([seats[3]], [], seatRoutes)[0].route_id, "");
 });
 
 test("draft validation accepts two to six seats and requires a configured model", () => {

@@ -367,6 +367,12 @@ html[data-theme="dark"] .app-banner.is-error {
   width: 100%;
 }
 
+@media (max-width: 1360px) {
+  .ai-council-float-trigger .ai-council-float-trigger-meta {
+    display: none;
+  }
+}
+
 @media (max-width: 699px) {
   .app-shell[data-demo] .ai-council-session-head {
     padding: 13px;
@@ -432,6 +438,35 @@ html[data-theme="dark"] .app-banner.is-error {
   top: 75px;
 }
 
+@media (min-width: 850px) {
+  .ai-council-picker-scroll.with-models {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+    max-height: 66dvh;
+  }
+
+  .ai-council-picker-scroll.with-models > :not(.ai-council-tuning-panel) {
+    grid-column: 1;
+  }
+
+  .ai-council-picker-scroll.with-models > .ai-council-tuning-panel {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    gap: 8px;
+  }
+
+  .ai-council-picker-scroll.with-models .ai-council-seat-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    padding: 7px 10px;
+  }
+
+  .ai-council-picker-scroll.with-models .ai-council-mod-row .ai-council-select {
+    min-width: 0;
+  }
+}
+
 @media (max-width: 699px) {
   .app-shell[data-demo] .ai-council-demo-banner {
     padding: 9px 12px;
@@ -451,7 +486,7 @@ html[data-theme="dark"] .app-banner.is-error {
     padding: 0 10px;
   }
 
-  .ai-council-float-trigger .ai-council-float-trigger-meta {
+  .ai-council-conflict-pill-topic {
     display: none;
   }
 

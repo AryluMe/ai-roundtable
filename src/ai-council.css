@@ -3555,7 +3555,7 @@ html[data-theme="dark"] .ai-council-core-dial {
 }
 
 .ai-council-seat-anchor.is-bystander {
-  opacity: 0.48;
+  opacity: 0.65;
   z-index: 4;
 }
 
