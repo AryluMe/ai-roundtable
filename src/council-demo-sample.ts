@@ -9,14 +9,14 @@ import type {
 export const COUNCIL_GUIDE_STEPS = [
   { step: 1, shortLabel: "摆好圆桌席位", title: "选席位与参与方式", detail: "点选两席可换序，切换「圆桌共聊」可在轮次之间加入讨论。" },
   { step: 2, shortLabel: "写题并附素材", title: "写下议题", detail: "可加入公开网页或文本。配置相应服务后，还能识图和联网检索。" },
-  { step: 3, shortLabel: "速览与分享", title: "比较分歧，查看共识", detail: "点击圆桌上的发言或焦点，再查看正文、主持人总结与导出选项。" },
+  { step: 3, shortLabel: "速览与分享", title: "看清分歧，再决定信谁", detail: "点击圆桌上的分歧或共识焦点，展开速览、读正文或直接 @ 席位追问。" },
 ];
 
 export const COUNCIL_MODE_GUIDE: ReadonlyArray<{ id: CouncilDiscussionMode; label: string; summary: string }> = [
-  { id: "debate", label: "辩论", summary: "比较不同立场的前提、证据和反例。" },
-  { id: "decision", label: "决策", summary: "梳理选项、代价与可验证的拍板条件。" },
-  { id: "redteam", label: "红队找茬", summary: "定位失败机制，提出补救和止损方案。" },
-  { id: "brainstorm", label: "创意碰撞", summary: "从不同视角提出点子，筛出可试验的方案。" },
+  { id: "debate", label: "辩论", summary: "拉几个立场完全不同的人当面互拆，把真正分歧摊开。" },
+  { id: "decision", label: "决策", summary: "帮你算清楚选项、代价和退路，直接给拍板条件。" },
+  { id: "redteam", label: "红队找茬", summary: "专门往你的想法或方案上泼冷水，提前把坑找出来。" },
+  { id: "brainstorm", label: "创意碰撞", summary: "不同脑回路接力出主意，撞出一个人想不到的新解法。" },
 ];
 
 export type CouncilQuickStarter = {
@@ -30,8 +30,8 @@ export type CouncilQuickStarter = {
   rounds: number;
 };
 
-const anxietyTopic = "为什么我们一不上班就会焦虑？";
-const anxietyContext = "明明平时累得只想躺平，真到了长假、待业或者不用打卡的早晨，心里反而空落落发慌，总觉得自己在浪费时间、要被社会甩下。这种焦虑到底从哪来？";
+const anxietyTopic = "中国人为什么不上班就会焦虑？";
+const anxietyContext = "平时累得天天想辞职躺平，真到了不用打卡的早晨，心里反而空落落发慌，总觉得自己在浪费时间、马上要被社会甩下。这种焦虑到底哪来的？";
 
 export const COUNCIL_QUICK_STARTERS: ReadonlyArray<CouncilQuickStarter> = [
   {
@@ -41,37 +41,37 @@ export const COUNCIL_QUICK_STARTERS: ReadonlyArray<CouncilQuickStarter> = [
     shortTitle: anxietyTopic,
     topic: anxietyTopic,
     context: anxietyContext,
-    presetIds: ["socrates", "zhuangzi", "elon-musk", "frontline-worker"],
+    presetIds: ["socrates", "zhuangzi", "elon-musk", "feng-ge"],
+    rounds: 2,
+  },
+  {
+    id: "starter-relationship",
+    mode: "redteam",
+    modeLabel: "红队找茬",
+    shortTitle: "暧昧期光画饼不给名分，怎么一眼识人？",
+    topic: "暧昧期对方嘴上很甜、情绪价值拉满，就是绝口不提确定关系，怎么一眼看穿是真心慢热还是在养鱼画饼？",
+    context: "平时聊天秒回、见面也很热情，一聊到未来和公开关系就打太极。帮我拆一拆该怎么试探底牌、什么时候该及时止损。",
+    presetIds: ["tong-jincheng", "feng-ge", "jensen-huang", "zhuangzi"],
     rounds: 2,
   },
   {
     id: "starter-agi",
     mode: "debate",
     modeLabel: "辩论",
-    shortTitle: "AGI 会来，还是一场造神？",
-    topic: "AGI 时刻真的会来，还是科技圈最成功的一场造神叙事？",
-    context: "请先各自说清怎样才算 AGI，再拿一个能公开复现的证据，说明什么结果会让你改口。",
-    presetIds: ["elon-musk", "andrej-karpathy", "ilya-sutskever", "socrates"],
+    shortTitle: "AGI 到底会不会来，还是硅谷最大的造神故事？",
+    topic: "AGI 时刻到底会不会来，还是科技圈包装出来的最大造神故事？",
+    context: "别背新闻稿，各位先说清楚你眼里怎样才算 AGI，再拿真实落地情况互拆，谁最可能在吹牛？",
+    presetIds: ["elon-musk", "donald-trump", "andrej-karpathy", "ilya-sutskever"],
     rounds: 2,
   },
   {
-    id: "starter-redteam",
-    mode: "redteam",
-    modeLabel: "红队找茬",
-    shortTitle: "AI 时代，谁高估了自己的不可替代？",
-    topic: "AI 接管大部分执行工作后，普通人最容易高估的「不可替代能力」是什么？",
-    context: "拿出一个真实的工作流程。哪些动作可以交给模型，哪些判断或责任仍要有人拿主意？给一个反例。",
-    presetIds: ["jensen-huang", "andrej-karpathy", "john-carmack", "senior-pm"],
-    rounds: 2,
-  },
-  {
-    id: "starter-brainstorm",
-    mode: "brainstorm",
-    modeLabel: "创意碰撞",
-    shortTitle: "快倒闭的老书店，怎么变成周末据点？",
-    topic: "如何把一间 70 平米快倒闭的社区老书店，改造成年轻人周末抢着去的城市据点？",
-    context: "别急着装修。店主只有两个周末验证点子，选一件能让邻居愿意回来、也能补一点房租的事。",
-    presetIds: ["zhuangzi", "nietzsche", "senior-pm", "pragmatic-investor"],
+    id: "starter-decision",
+    mode: "decision",
+    modeLabel: "决策",
+    shortTitle: "存了点钱，该留大厂苟着还是拉小团队单干？",
+    topic: "工作几年存了点积蓄，继续留在大厂拿稳定工资，还是出来拉个小团队搏一把？",
+    context: "在大厂稳定但一眼望到头，手头存款够撑一年半生活费。请各位直接帮我算账、定试水门槛和止损线。",
+    presetIds: ["jensen-huang", "elon-musk", "donald-trump", "feng-ge"],
     rounds: 2,
   },
 ];
@@ -85,11 +85,11 @@ const moderator: CouncilRoute = {
   source_kind: "demo",
 };
 
-const socrates = { id: "seat-socrates", preset_id: "socrates", name: "苏格拉底", lens: "质问前提", group: "philosophy" } as const;
-const zhuangzi = { id: "seat-zhuangzi", preset_id: "zhuangzi", name: "庄子", lens: "拆解有用", group: "philosophy" } as const;
+const socrates = { id: "seat-socrates", preset_id: "socrates", name: "苏格拉底", lens: "追问前提", group: "philosophy" } as const;
+const zhuangzi = { id: "seat-zhuangzi", preset_id: "zhuangzi", name: "庄子", lens: "看透内耗", group: "philosophy" } as const;
 const musk = { id: "seat-musk", preset_id: "elon-musk", name: "马斯克", lens: "目标与反馈", group: "tech" } as const;
-const worker = { id: "seat-worker", preset_id: "frontline-worker", name: "一线打工人", lens: "房租与退路", group: "reality" } as const;
-const seats = [socrates, zhuangzi, musk, worker];
+const fengge = { id: "seat-feng-ge", preset_id: "feng-ge", name: "峰哥", lens: "现实账本", group: "reality" } as const;
+const seats = [socrates, zhuangzi, musk, fengge];
 
 const participants: CouncilParticipant[] = seats.map(({ id, preset_id, name, lens, group }) => ({
   id, preset_id, name, lens, group,
@@ -103,83 +103,83 @@ const participants: CouncilParticipant[] = seats.map(({ id, preset_id, name, len
 const messages: CouncilMessage[] = [
   {
     seat: socrates,
-    replyTo: worker,
-    thesis: "打卡机替你评了太久的分，休息日一来，你突然得自己出题。",
+    replyTo: fengge,
+    thesis: "上班替你安排好了每天该干嘛，突然没人打分了，才发现自己不会给自己出题。",
     paragraphs: [
-      "@一线打工人，我反对把每一种慌都挂到房租账上。假如今天房租已经付清，你陪家人吃完饭，晚上还会不会觉得这一天白过了？",
-      "如果还会，我们得追问一句：谁定的及格线？公司能告诉你今天交了几件事，它凭什么替你判断陪家人的两个小时值不值？",
+      "@峰哥，我知道你肯定要先提房租和存款，我先问一句：假如今天房租全交清了，手里也有点闲钱，你在家闲到第三周，晚上刷着手机会不会照样觉得这一天白活了？",
+      "如果照样心虚，那就别全怪缺钱。公司每天给你派活、打卡、发绩效，替你省掉了“今天值不值”这道最难的题。一旦没人管你，你突然得自己回答“我这辈子图啥”，这才是很多人不敢停下来的原因。",
     ],
-    reasoning: "样片推演：先把必要支出按住，观察愧疚感还会不会出现。这个反例用来区分经济担心和自我评分。",
+    reasoning: "样片推演：先把缺钱这个显性变量按住，看如果钱够用还会不会心慌，以此区分“怕断粮”和“不会自己给生活定价”。",
   },
   {
     seat: zhuangzi,
     replyTo: socrates,
-    thesis: "发条拧久了，松开一寸，你就以为表坏了。",
+    thesis: "上班久了人都活成陀螺了，鞭子一停，反而站不稳。",
     paragraphs: [
-      "@苏格拉底，我同意你问谁在打分。可我还想把那张评分表揉了。你早上晒会儿太阳，没晒出个心得，太阳也没问你今天产出了什么。",
-      "一个人拿「有用」换体面换惯了，闲半天就觉得欠了谁。先坐一盏茶，别急着给闲坐这件事也领个工牌。",
+      "@苏格拉底，我同意你问谁在打分，但我比你还干脆：那张打分表本来就该撕了。你大早上搬张椅子晒半天太阳，啥产出没有，太阳也没找你要周报啊。",
+      "很多人被“有用才体面”这套话规训太久了，闲半天就觉得对不起谁。真想不慌，先别急着给发呆也找个意义，心安理得浪费一个下午再说。",
     ],
-    reasoning: "样片推演：如果休息也得变成打卡任务，沿用的还是原来的评价标准。先留一段时间观察这种冲动。",
+    reasoning: "样片推演：如果连休息都要先证明自己“有用”，等于把考勤表搬回了卧室，先拆掉评价尺子再看焦虑还在不在。",
   },
   {
     seat: musk,
     replyTo: zhuangzi,
-    thesis: "上班每天都给你进度条。长假把进度条拔了，系统会找下一条。",
+    thesis: "别把焦虑说得太文艺，人脑没了正反馈和难关可闯，本来就会空转难受。",
     paragraphs: [
-      "@庄子，我不同意把目标也一块揉掉。做个便宜的测试：两天都不办公，一天什么都不排，另一天修好一把椅子。用不用打卡一样，看下午哪个人更坐得住。",
-      "有开始、有结束、马上看得到结果，这叫反馈。少一条反馈，警报就响；响了也用不着给自己扣一顶懒人的帽子。",
+      "@庄子，晒太阳听着挺美，但你真让一个习惯高强度干活的人连晒两周试试，第三天他就坐不住了。大脑本来就是靠解决难题拿正反馈的，突然把目标和进度条全拔掉，引擎空转肯定难受。",
+      "不上班会慌，很多时候不是你不够洒脱，是你需要换一件自己真想干成的硬骨头，而不是硬逼自己装作什么都不在乎。",
     ],
-    reasoning: "样片推演：对比两天的任务结构与可见反馈，把公司考核从两天都拿走。发言提出的是可以自查的假设。",
+    reasoning: "样片推演：从大脑奖励机制和真实试错出发，对比“彻底空白”和“做件自己选的难事”两种状态下的体感差异。",
   },
   {
-    seat: worker,
+    seat: fengge,
     replyTo: socrates,
-    thesis: "房租到期就扣款，银行卡余额比下班铃准多了。",
+    thesis: "三位先别聊灵魂和大脑了，翻开银行卡余额看看行不行？",
     paragraphs: [
-      "@苏格拉底，我不同意先假设房租付清。这个月能付，下个月呢？招聘软件填完空窗期，还等不到一条面试消息，陪家人吃饭时我照样会瞄手机。",
-      "我先数存款能扛几个月，再看有没社保、有没有人能搭把手。退路画出来以后，我才有心情琢磨什么叫好好过一天。",
+      "@苏格拉底，咱别上来就假设“房租交清、手里有闲钱”，中国大部分普通人压根没到那一步。停工三个月房贷车贷照扣、社保一断看病都发憷，简历空窗半年面试官看你都像看逃犯，这能不焦虑吗？",
+      "很多人嘴上说精神内耗，说白了就是兜里那点底气经不起折腾。你把退路和现金流先算踏实了，再跟大家聊怎么晒太阳。",
     ],
-    reasoning: "样片推演：把眼下的固定支出和找工作的不确定性纳入讨论。经济缓冲各不相同，不预填统一门槛。",
+    reasoning: "样片推演：拉回中国普通职场人的真实硬约束——房租、社保断缴与简历空窗歧视，先解决生存底气再谈形而上。",
   },
   {
     seat: socrates,
-    replyTo: worker,
-    thesis: "账单有到期日。总觉得自己必须有用的那笔账，谁签的字？",
+    replyTo: fengge,
+    thesis: "没钱的慌看账本就能算明白，钱够了还慌的那部分，才是真麻烦。",
     paragraphs: [
-      "@一线打工人，我同意先摊开账单。假如三个月开销已经留好，周一睡过九点还觉得丢脸，你会给那份丢脸找哪张发票？",
-      "我会把两种不安写成两道题：眼下要保住什么，安稳下来以后想把时间给谁。都用「赶紧忙起来」作答，题目会越堆越厚。",
+      "@峰哥，我同意你说的现实压力，房租断供确实谁都淡定不了。但你看身边那些存够几年生活费、甚至提前退休的人，照样有人闲半年就焦虑到回去找班上。",
+      "所以咱们别把两件事搅成一锅粥：缺钱的慌，靠攒缓冲和开源解决；闲不住的慌，得靠你想明白“不靠工牌，我还能怎么过一天”。",
     ],
-    reasoning: "样片推演：接受安全垫这个约束，再用有缓冲仍内疚的情境检验解释范围。两个问题可以并存。",
+    reasoning: "样片推演：承认生存压力的前提成立，但用“财务宽裕仍焦虑”的现实样本把两类问题拆开，避免只靠拼命上班掩盖后一类问题。",
   },
   {
     seat: zhuangzi,
     replyTo: musk,
-    thesis: "椅子可以修。可你屁股一挨凳子就想立项，那股慌还在指挥你。",
+    thesis: "最怕你刚逃出公司的 KPI，转头又给自己套了套更狠的私人 KPI。",
     paragraphs: [
-      "@马斯克，我反对一心慌就塞给自己一个小目标。你当然可以修椅子，修完呢？给椅子做个周报，再把凳子也纳进来？",
-      "先留半个时辰不交货。坐不住就看看自己在等哪声铃。想挪动手脚，午后再修椅子也来得及。",
+      "@马斯克，我不反对找件喜欢的事干，我防的是你那股“闲着就是浪费生命”的劲儿。好多人辞了职，结果每天给自己排满学习打卡、副业变现、健身指标，比上班还累。",
+      "如果是真好玩才去折腾，那叫逍遥；如果只是怕停下来心慌、拿忙碌当止痛药，换个老板还是自己抽自己。",
     ],
-    reasoning: "样片推演：小任务可能让人短暂安定，也可能把交付压力带进休息。对比完成任务后的感受和继续加码的冲动。",
+    reasoning: "样片推演：区分“出于兴趣的投入”和“为了压制愧疚感而制造忙碌”，提醒别把休息重新卷成打工。",
   },
   {
     seat: musk,
     replyTo: zhuangzi,
-    thesis: "我愿意把进度条做短，做完按停，装回抽屉。",
+    thesis: "行，那我退一步：把目标做小，玩得开心就继续，觉得像上班就立刻停。",
     paragraphs: [
-      "@庄子，我同意要有停止条件。给自己二十分钟，修椅子，修不好也把工具收起来。晚上记一笔：我稳了些，还是开始嫌自己只修了一半？",
-      "如果还想加码，下次换个散步的日子对照。有效的办法应该让你更自在，用完还想拿它抽自己，就扔了。",
+      "@庄子，你说中了一个坑，很多人确实把休息也卷成了上班。但完全躺着不动也未必适合所有人。",
+      "折中一下：选一件你不用向任何人交差、自己纯粹手痒想做的小事，做完就收工。如果干着干着发现你又在跟别人暗暗较劲，立马扔掉出门散步。",
     ],
-    reasoning: "样片推演：把二十分钟当可逆实验。以事后状态衡量效果，避免用完成量给方法自证。",
+    reasoning: "样片推演：接受“防止自我内卷”的提醒，给自主投入加上清晰的停止信号——体感变味就立刻停手。",
   },
   {
-    seat: worker,
+    seat: fengge,
     replyTo: musk,
-    thesis: "上午把账算清，下午出门走走，散步不用跟任何人交报表。",
+    thesis: "普通人最实用的办法：上午算账找退路，下午放心去生活，别全天绷着。",
     paragraphs: [
-      "@马斯克，我赞同给事情设个结束点。上午四十分钟看岗位、算开支，时间到就关招聘软件。剩下的半天去买菜，顺路看看河。",
-      "周末复盘一回：钱实在不够，就先问问能接什么短活；手里还有余地，就给自己一段可安心停下的时间。工位空着，不等于我这个人也空了。",
+      "@马斯克，你这句我赞同。现实里哪有非黑即白的躺平或狂卷？对普通人来说，最怕的是一边刷招聘软件焦虑，一边躺床上玩手机内疚，两头没落着好。",
+      "干脆切开：每天固定拿出两小时算开支、改简历、看机会，时间一到软件一关，剩下时间该买菜做饭买菜做饭，工位没了不代表你这个人就废了。",
     ],
-    reasoning: "样片推演：用实际支出决定需要处理的事务，留一段不按求职进度衡量的时间，两部分都能调整。",
+    reasoning: "样片推演：给出普通人当下就能落地的切分法——把现实谋生和真实生活划出明确时段，打破全天候愧疚感。",
   },
 ].map(({ seat, replyTo, thesis, paragraphs, reasoning }, index) => ({
   id: `demo-turn-${index + 1}`,
@@ -211,7 +211,7 @@ export const COUNCIL_DEMO_SAMPLE: CouncilSessionDetail = {
   opening_enabled: true,
   opening: {
     status: "succeeded",
-    text: "先说清你想到的是哪一种「不上班」，以及那一刻最让人不安的是什么。各席给出自己的解释和例子，也可以追问桌上的说法。下一轮，挑一个会让你改口的反例。",
+    text: "先别急着给「不上班」下结论。各位说说，大家真在怕的到底是没钱花、没人管，还是闲下来不知道干嘛？第一轮各自亮底牌，第二轮直接挑桌子上最不服气的说法开杠。",
   },
   can_resume: false,
   current_round: 2,
@@ -223,34 +223,34 @@ export const COUNCIL_DEMO_SAMPLE: CouncilSessionDetail = {
   moderator_route: moderator,
   summary: {
     status: "succeeded",
-    verdict: "下班带走了公司的评分表，停工却没带走房租，也没教会你怎么给自己的一天打分。",
+    verdict: "让人发慌的其实就两件事：兜里没底气，手里没盼头。钱不够的时候怕掉队，钱够了又不知道日子该怎么过。",
     divergences: [
       {
-        title: "一停就慌：被系统拧紧了，还是大脑缺了目标？",
+        title: "不上班就心慌，是闲着有罪，还是没目标就难受？",
         sides: [
-          { speakers: [zhuangzi.name], stance: "上班用「有没有用」打分，休息继续拿这把尺，坐一会儿都觉得亏欠。" },
-          { speakers: [musk.name], stance: "突然失去目标和反馈会让人找不着北。一件能收尾的小事可以试出差别。" },
+          { speakers: [zhuangzi.name], stance: "被“有用才体面”套太久了，鞭子一停反而站不稳，得先学会心安理得浪费时间。" },
+          { speakers: [musk.name], stance: "大脑本来就需要挑战和正反馈，硬躺只会越躺越空，不如找件真想干的事。" },
         ],
-        crux: "做完一件小事，心里松了，还是转头又给自己派下一单？",
+        crux: "你给自己找事干，是因为真觉得好玩，还是在拿忙碌压住心里的慌？",
       },
       {
-        title: "焦虑的根子：没想明白怎么过，还是缺钱和退路？",
+        title: "到底是因为穷才焦虑，还是钱够了也一样闲不住？",
         sides: [
-          { speakers: [socrates.name], stance: "有了缓冲还在给闲暇判零分，就得追问谁教你这样打分。" },
-          { speakers: [worker.name], stance: "房租、空窗期和账户余额天天提醒你。先把接下来几个月的退路算清。" },
+          { speakers: [socrates.name], stance: "账单能解释一部分慌，但就算给你兜底，没人打分的时候很多人照样心虚。" },
+          { speakers: [fengge.name], stance: "绝大多数普通人还没到聊精神空虚那一步，房租、社保和简历空窗才是真闹钟。" },
         ],
-        crux: "如果几个月的固定开支已有着落，那个不用打卡的早晨还会让你发慌吗？",
+        crux: "如果接下来半年房租和开销全有着落，不上班的早晨你真能过得踏实吗？",
       },
     ],
     consensuses: [
-      "把两种慌写清：一栏写实际支出与期限，一栏写没人评分时冒出的担忧。",
-      "做个短实验：一天留白，另一天只做一件能收尾的小事，晚上各记一句感受。",
-      "给忙和闲都划边界：处理眼下的事要有截止时间，也留一段不交成绩单的时间。",
+      "别把“怕断粮”和“怕白活”混成一团，先把账本算清楚，再聊怎么过日子。",
+      "最忌讳一边躺着一边内疚：该找活找活，该歇着就痛痛快快歇着。",
+      "脱离工位之后，别把原本公司的 KPI 换个马甲继续往自己头上套。",
     ],
     questions: [
-      "下次不用打卡的早晨，你最先想打开的是工作群、招聘软件，还是银行账户？",
-      "假如接下来几个月开销都有着落，哪件不用向人汇报的事会让你觉得今天过得值？",
-      "给休息日做一次对照，你更想先试半小时留白，还是做一件能当场收尾的小事？",
+      "下次不用打卡的早晨，让你最先心慌的是银行卡余额，还是“今天好像啥也没干成”？",
+      "如果不用发朋友圈、也不用向任何人交差，有哪件事你纯粹觉得好玩想折腾一下午？",
+      "你现在手头的积蓄，够不够买断你接下来三个月“彻底不内疚”的休息时间？",
     ],
     route: moderator,
   },

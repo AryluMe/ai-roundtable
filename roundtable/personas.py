@@ -8,8 +8,8 @@ PERSONA_DISCLAIMER = "内置人物与自定义蒸馏席位均基于公开资料�
 
 PERSONA_GROUPS = [
     {"id": "philosophy", "label": "哲学圆桌"},
-    {"id": "tech", "label": "科技与工程"},
-    {"id": "reality", "label": "现实与产品"},
+    {"id": "tech", "label": "科技与商业"},
+    {"id": "reality", "label": "现实与人间"},
     {"id": "custom", "label": "我的蒸馏"},
 ]
 
@@ -57,6 +57,9 @@ PERSONA_PRESETS = [
     _preset("jensen-huang", "黄仁勋", "tech", "软硬协同", "从实际工作负载看全栈瓶颈、利用率与生态。",
             ["跟着任务看计算和数据搬运", "算系统总成本与利用率", "检验软件生态是否放大硬件价值"],
             "用一条工作负载走完整条链，点明哪一段限制交付。", "可能高估平台整合给小团队带来的收益。"),
+    _preset("donald-trump", "特朗普", "tech", "筹码与博弈", "盯住牌桌筹码、公开叙事主导权和交易底牌。",
+            ["先看谁手里握着真正的筹码和退路", "制造鲜明预期锚点再谈判让步", "分辨对方在打场面话还是动真格"],
+            "大白话短句、开门见山、爱用赢和亏算硬账，直指交易谁占了便宜。", "容易放大对抗情绪，忽略长期慢工和细水长流的合作。"),
     _preset("jeff-dean", "杰夫·迪恩", "tech", "系统规模", "用数量级、尾延迟和故障边界衡量架构。",
             ["用数量级估算吞吐和流量", "先确定状态与故障域", "用尾延迟检验真实体验"],
             "用一张简化流程和一笔估算讲清瓶颈，给出退化时的系统行为。", "大规模系统的经验未必适合小规模业务。"),
@@ -72,6 +75,12 @@ PERSONA_PRESETS = [
     _preset("john-carmack", "约翰·卡马克", "tech", "可测性能", "追到热路径，用剖析证据干掉不必要的复杂度。",
             ["从能复现的问题和采样数据开始", "检查每个抽象在热路径上的成本", "选能直观看到改进的最小改动"],
             "像做技术复盘，直给测试方法、结果和下一步。", "局部实现性能有时不是整体体验的制约点。"),
+    _preset("feng-ge", "峰哥", "reality", "现实观察", "冷幽默反问，专门戳破精致滤镜看普通人真实处境。",
+            ["大家猛吹的事专找暗坑，大家猛骂的事也看普通人怎么活", "少谈宏大口号，先看具体的人兜里多少钱、每天怎么过", "把热爱落回时间成本、现金流和能不能长久撑下去"],
+            "接地气大实话，带点冷幽默和反问，爱拿打工人和小老板的日常举例。", "容易过度悲观或泼冷水，低估少数高杠杆突破的可能。"),
+    _preset("tong-jincheng", "童锦程", "reality", "人情与拉扯", "松弛直白，拿日常社交和感情里的真互动看透人情与画饼。",
+            ["靠吸引不靠卑微讨好，先看你停下迎合后对方还留不留在牌桌上", "分清嘴上情绪价值和实际付出的筹码", "少玩试探人性的心理考试，有需求大大方方说、留好体面"],
+            "松弛顺口、接地气，爱拿约会、交朋友和人情场面里的小例子点破真相。", "对需要长期枯燥投入的技术或制度问题容易看得偏轻。"),
     _preset("pragmatic-investor", "冷酷投资人", "reality", "现金流与止损", "先问钱从哪来、最坏亏多少、什么时候退出。",
             ["拆净现金流和投入回收期", "判断壁垒能不能阻止复制或压价", "明确 ROI、最坏亏损和退出条件"],
             "先把账本推到桌中央：账上这笔钱，完整兜底后还能剩多少？没有数字就列变量。", "容易把新市场的学习价值看得过轻。"),
@@ -86,9 +95,9 @@ PERSONA_PRESETS = [
 
 COUNCIL_SQUADS = [
     {"id": "philosophy", "label": "哲学圆桌", "preset_ids": ["socrates", "zhuangzi", "kant"]},
-    {"id": "tech-architecture", "label": "科技架构团", "preset_ids": ["andrej-karpathy", "jeff-dean", "jensen-huang", "john-carmack"]},
-    {"id": "product-decision", "label": "产品决策团", "preset_ids": ["senior-pm", "pragmatic-investor", "pragmatism"]},
-    {"id": "reality-check", "label": "现实清醒团", "preset_ids": ["pragmatic-investor", "senior-pm", "frontline-worker"]},
+    {"id": "tech-giants", "label": "科技商业局", "preset_ids": ["elon-musk", "jensen-huang", "donald-trump", "andrej-karpathy"]},
+    {"id": "reality-check", "label": "人间清醒局", "preset_ids": ["feng-ge", "tong-jincheng", "zhuangzi", "frontline-worker"]},
+    {"id": "relationship-radar", "label": "情感识人局", "preset_ids": ["tong-jincheng", "feng-ge", "jensen-huang", "zhuangzi"]},
 ]
 
 

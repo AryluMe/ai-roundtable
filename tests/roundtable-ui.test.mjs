@@ -30,9 +30,9 @@ const { COUNCIL_DEMO_SAMPLE: demo, COUNCIL_MODE_GUIDE: modes, COUNCIL_QUICK_STAR
 
 const approved = [
   "socrates", "zhuangzi", "nietzsche", "kant", "first-principles", "pragmatism",
-  "elon-musk", "andrej-karpathy", "jensen-huang", "jeff-dean", "ilya-sutskever",
+  "elon-musk", "andrej-karpathy", "jensen-huang", "donald-trump", "jeff-dean", "ilya-sutskever",
   "demis-hassabis", "dario-amodei", "john-carmack",
-  "pragmatic-investor", "senior-pm", "frontline-worker",
+  "feng-ge", "tong-jincheng", "pragmatic-investor", "senior-pm", "frontline-worker",
 ];
 const presets = demo.participants.map(({ preset_id, name, lens }) => ({ id: preset_id, name, lens, prompt: lens }));
 const routes = [{ id: "default" }, { id: "alternate" }];
@@ -40,11 +40,11 @@ const squad = { preset_ids: presets.map((preset) => preset.id) };
 
 test("sample and all four starters reference registered public personas", () => {
   assert.equal(new Set(modes.map((mode) => mode.id)).size, 4);
-  assert.equal(demo.topic, "为什么我们一不上班就会焦虑？");
-  assert.deepEqual(demo.participants.map((item) => item.preset_id), ["socrates", "zhuangzi", "elon-musk", "frontline-worker"]);
+  assert.equal(demo.topic, "中国人为什么不上班就会焦虑？");
+  assert.deepEqual(demo.participants.map((item) => item.preset_id), ["socrates", "zhuangzi", "elon-musk", "feng-ge"]);
   assert.deepEqual(starters[0].presetIds, demo.participants.map((item) => item.preset_id));
   assert.equal(starters.length, 4);
-  assert.deepEqual(starters.map((starter) => starter.mode), ["debate", "debate", "redteam", "brainstorm"]);
+  assert.deepEqual(starters.map((starter) => starter.mode), ["debate", "redteam", "debate", "decision"]);
   assert(starters.every((starter) => starter.presetIds.length === 4 && starter.presetIds.every((id) => approved.includes(id))));
   const rounds = groupMessagesByRound(demo.messages);
   assert.deepEqual(rounds.map(({ roundNo, items }) => [roundNo, items.length]), [[1, 4], [2, 4]]);
@@ -65,7 +65,7 @@ test("demo produces both structured clashes and active consensus focus", () => {
   assert.equal(consensuses.length, 3);
   assert.equal(demo.summary.questions.length, 3);
   assert.deepEqual(demo.summary.divergences.map(({ sides }) => sides.map(({ speakers }) => speakers[0])),
-    [["庄子", "马斯克"], ["苏格拉底", "一线打工人"]]);
+    [["庄子", "马斯克"], ["苏格拉底", "峰哥"]]);
   assert(conflicts.every(({ left, right }) => left.speakerIds.length && right.speakerIds.length));
   const interactions = new Set(demo.messages.map((message) => detectTurnInteractions(message, demo.participants)?.kind));
   assert(interactions.has("clash"));
@@ -75,7 +75,7 @@ test("demo produces both structured clashes and active consensus focus", () => {
 test("a preview retains its full thesis and its full final source paragraph", () => {
   const message = demo.messages[0];
   const preview = resolveFullPreviewThesis(message);
-  assert(preview.thesis.startsWith("打卡机替你评了太久的分"));
+  assert(preview.thesis.startsWith("上班替你安排好了每天该干嘛"));
   assert(preview.blocks.length >= 2);
   const originalLastParagraph = message.content.split("\n\n").at(-1);
   assert(JSON.stringify(preview.blocks).includes(originalLastParagraph));
@@ -89,7 +89,7 @@ test("reply mention appends to existing draft and repeats do not duplicate", () 
 });
 
 test("configured model assignment applies to presets and skips removed routes", () => {
-  const seatRoutes = { "frontline-worker": "alternate" };
+  const seatRoutes = { "feng-ge": "alternate" };
   const seats = applySquadPreset(squad, presets, routes, 6, seatRoutes);
   assert.deepEqual(seats.map((seat) => seat.route_id), ["default", "default", "default", "alternate"]);
   assert.equal(togglePresetSeat([], presets[3], routes, 6, seatRoutes)[0].route_id, "alternate");

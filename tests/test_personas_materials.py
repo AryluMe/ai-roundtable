@@ -24,12 +24,12 @@ def encoded(text):
 class PersonaTests(TestCase):
     def test_builtin_seats_and_squads(self):
         by_id = {seat["id"]: seat for seat in PERSONA_PRESETS}
-        self.assertEqual(len(by_id), 17)
-        for group, count in (("philosophy", 6), ("tech", 8), ("reality", 3)):
+        self.assertEqual(len(by_id), 20)
+        for group, count in (("philosophy", 6), ("tech", 9), ("reality", 5)):
             self.assertEqual(sum(seat["group"] == group for seat in PERSONA_PRESETS), count)
         self.assertEqual(
             {seat["id"] for seat in PERSONA_PRESETS if seat["group"] == "reality"},
-            {"pragmatic-investor", "senior-pm", "frontline-worker"},
+            {"feng-ge", "tong-jincheng", "pragmatic-investor", "senior-pm", "frontline-worker"},
         )
         self.assertEqual(len(COUNCIL_SQUADS), 4)
         for squad in COUNCIL_SQUADS:

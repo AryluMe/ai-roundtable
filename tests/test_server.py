@@ -72,7 +72,7 @@ class ServerTest(ServerTestBase):
         config = json.loads(raw)
         self.assertEqual(status, 200)
         self.assertFalse(config["ready"])
-        self.assertEqual(len(config["presets"]), 17)
+        self.assertEqual(len(config["presets"]), 20)
         self.assertEqual(len(config["squads"]), 4)
         self.assertNotIn("api_key", config)
 

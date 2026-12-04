@@ -131,8 +131,8 @@ export const DISCUSSION_MODE_OPTIONS: ReadonlyArray<CouncilDiscussionModeOption>
 
 export const PERSONA_GROUP_OPTIONS: ReadonlyArray<CouncilPersonaGroup> = [
   { id: "philosophy", label: "哲学圆桌" },
-  { id: "tech", label: "科技与工程" },
-  { id: "reality", label: "现实与产品" },
+  { id: "tech", label: "科技与商业" },
+  { id: "reality", label: "现实与人间" },
   { id: "custom", label: "我的蒸馏" },
 ];
 
