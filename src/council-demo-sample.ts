@@ -45,6 +45,16 @@ export const COUNCIL_QUICK_STARTERS: ReadonlyArray<CouncilQuickStarter> = [
     rounds: 2,
   },
   {
+    id: "starter-betrothal",
+    mode: "debate",
+    modeLabel: "辩论",
+    shortTitle: "普通人结婚该不该要彩礼？这笔账怎么算？",
+    topic: "普通人结婚到底该不该要彩礼？这笔账怎么算才不亏？",
+    context: "两边都是普通打工家庭，攒几年刚凑够首付，一到谈婚论嫁就卡在十来万彩礼上：女方家里觉得这是给女儿的底气和保障，男方觉得掏空六个钱包再拿一笔出来压力太大。这笔钱到底算心意还是算门道，怎么谈才不至于伤了感情又让自己吃亏？",
+    presetIds: ["tong-jincheng", "feng-ge", "donald-trump", "first-principles"],
+    rounds: 2,
+  },
+  {
     id: "starter-relationship",
     mode: "redteam",
     modeLabel: "红队找茬",
@@ -258,3 +268,191 @@ export const COUNCIL_DEMO_SAMPLE: CouncilSessionDetail = {
   updated_at: "",
   finished_at: null,
 };
+
+const betrothalTopic = "普通人结婚到底该不该要彩礼？这笔账怎么算才不亏？";
+const betrothalContext = "两边都是普通打工家庭，攒几年刚凑够首付，一到谈婚论嫁就卡在十来万彩礼上：女方家里觉得这是给女儿的底气和保障，男方觉得掏空六个钱包再拿一笔出来压力太大。这笔钱到底算心意还是算门道，怎么谈才不至于伤了感情又让自己吃亏？";
+
+const tongSeat = { id: "seat-tong", preset_id: "tong-jincheng", name: "童锦程", lens: "人情与牌桌", group: "reality" } as const;
+const fengBetrothalSeat = { id: "seat-feng", preset_id: "feng-ge", name: "峰哥", lens: "现实观察", group: "reality" } as const;
+const trumpSeat = { id: "seat-trump", preset_id: "donald-trump", name: "特朗普", lens: "筹码与博弈", group: "tech" } as const;
+const fpSeat = { id: "seat-fp", preset_id: "first-principles", name: "第一性原理", lens: "拆壳算账", group: "philosophy" } as const;
+const betrothalSeats = [tongSeat, fengBetrothalSeat, trumpSeat, fpSeat];
+
+const betrothalParticipants: CouncilParticipant[] = betrothalSeats.map(({ id, preset_id, name, lens, group }) => ({
+  id, preset_id, name, lens, group,
+  prompt: "",
+  route_id: "demo",
+  provider_id: "demo",
+  provider_label: "内置样片",
+  model: "演示发言",
+}));
+
+const betrothalMessages: CouncilMessage[] = [
+  {
+    seat: tongSeat,
+    replyTo: fengBetrothalSeat,
+    thesis: "彩礼怕的不是掏钱，最怕拿一个大数字考人性，把好好的感情熬成猜心局。",
+    paragraphs: [
+      "@峰哥，我知道你待会儿肯定要拎着房贷账本上来泼冷水，但咱有一说一，搁人情牌桌上讲，很多姑娘家里开口要这十来万，未必是真图你那点钱养老。父母拉扯闺女二十多年，更多是怕女儿嫁过去受委屈没个底气，想在亲戚面前挣一个高看一眼的台阶。",
+      "兄弟，这事儿真正变味在哪儿？是嘴上说着“我啥都不图”，回头抛个让你咬牙借网贷的数字来试探你“爱不爱我”。这哪叫谈感情，这叫拿筹码考人性！真正想跟你搭伙过安稳日子的，接过去是往小家碗里添肉、顺手给你留好台阶的；光盯着你急眼买单的，今天兜住了，明天照样换个名头再试你一回。",
+    ],
+    reasoning: "样片推演：拆开“给父母与女孩留体面台阶”的真实人情诉求，和“拿高额数字搞服从性试探”的牌桌陷阱。",
+  },
+  {
+    seat: fengBetrothalSeat,
+    replyTo: tongSeat,
+    thesis: "兜里就剩几千块还房贷呢，拿三年积蓄换两天体面，月底能当饭吃吗？",
+    paragraphs: [
+      "@童锦程，你这属于帅哥不差钱时站着聊氛围，但咱先别整那些虚头巴脑的台阶词，你低估了普通人卡里见底的焦虑。你去问问楼下开烟酒店的老张头，或者刚凑够首付每月还五千房贷的小两口：男方爹妈在老家省吃俭用攒十来万，掏出去以后卡里就剩五百块，下个月物业费和奶粉钱在哪儿呢？",
+      "讲真这事儿挺讽刺的。网上天天拿彩礼当什么“婚姻保障”，你去打听打听那些真过不下去离婚的，当初那笔所谓防身钱，最后有几分真留在小姑娘手里，又有多少拿去补贴娘家盖房或者打了水漂？普通人家经不起拿三年血汗钱去撑两小时酒席面子，算不明白柴米油盐的体面，早晚在账单面前碎一地。",
+    ],
+    reasoning: "样片推演：拉回普通打工家庭的现金流硬约束——房贷月供与抗风险余额，戳破“彩礼等于保障”的滤镜。",
+  },
+  {
+    seat: trumpSeat,
+    replyTo: fengBetrothalSeat,
+    thesis: "别光哭穷也别掀桌，彩礼是高锚点开价，得靠交易结构谈成双赢。",
+    paragraphs: [
+      "@峰哥，哭穷一点用都没有！我反对一上来被价格吓住就掀桌子。听我说，在谈判桌上对方喊出十来万或十八万，很多时候根本没打算逼你破产，是在桌上先立一个高锚点，测试你手里有多少牌、有多重视这桩买卖！",
+      "愚蠢的做法只有两种：要么咬碎牙掏空底裤硬接，要么当场翻脸走人。聪明人会重构这笔交易：五万仪式现金给足长辈面子，另外十万直接作为小家共同启动金或折进装修家电里！两边起身离开桌子时都觉得自己没吃亏，这才是高手谈出来的合同。",
+    ],
+    reasoning: "样片推演：从谈判锚点与交易结构切入，反对非黑即白的硬拒或硬吞，主张用分拆回流换取双赢。",
+  },
+  {
+    seat: fpSeat,
+    replyTo: trumpSeat,
+    thesis: "扒掉风俗面子和谈判花活，底层就两笔账：钱进谁兜里、出事谁来兜底。",
+    paragraphs: [
+      "@特朗普，按第一性原理，先把外面那层传统规矩、父母面子和谈判花活全扒掉，我不敢苟同只靠牌桌话术就能兜底，退回最底下其实就两笔硬账。第一笔账算资金流向：这十几万究竟是留在了新人小家庭的抗风险池子里，还是单向转出了小家？只要资金净流出，换再好听的名字，小家抗风险能力照样打折。",
+      "第二笔账算责任归属：万一婚后遇上一方失业、生重病或者真散了伙，这笔钱归谁签字动用、退不退得回来？只要风险和收益没落到同一对人头上，靠口头情分撑着的账本早晚要爆。",
+    ],
+    reasoning: "样片推演：剥离面子与习俗外壳，用“资金净流向”和“极端风险兜底权”两笔硬账定义彩礼是否合理。",
+  },
+  {
+    seat: tongSeat,
+    replyTo: fpSeat,
+    thesis: "结婚不是签风投对赌协议，人情账算太死，门还没进两家先伤了和气。",
+    paragraphs: [
+      "@第一性原理，兄弟，你这白板笔一画确实门儿清，但我不同意拿风投那套冷算盘往提亲饭桌上硬套，你忽略了人情面子最怕当场掀底裤。你想啊，人家老丈人还没见过你几次，你揣着一张《资金回流对赌协议》上门，人家姑娘心里直犯嘀咕：还没过门呢你就天天防着我散伙退钱，这日子还处不处了？",
+      "说白了还是得靠两个人私底下的分寸：男生大方把诚意掏出来，女生也懂得分寸主动把这笔钱带回小家做启动资金或者存进共管卡。一边把台阶铺到脚边，一边把实惠留在手里，两边都不难堪，这局才盘得活。",
+    ],
+    reasoning: "样片推演：反驳纯机械算账对人情信任的伤害，强调小两口私下默契回流比酒桌上直接签合同更体面可行。",
+  },
+  {
+    seat: fengBetrothalSeat,
+    replyTo: tongSeat,
+    thesis: "怕伤和气所以糊里糊涂给钱，最后伤透感情的往往就是当初那笔糊涂账。",
+    paragraphs: [
+      "@童锦程，你忽略了一件事：老好人怕尴尬吃闷亏，才是翻车重灾区。恰恰因为大家在酒桌上都爱装大度、不好意思问“这钱到底归谁管”，才搞出那么多领完证半年吵到离婚的烂摊子！",
+      "你以为不追问资金去向叫给足体面，结果真到要交装修款、孩子住院要周转的时候，发现那笔“本来留给小家的钱”早就不翼而飞，那时候你连开口问一句都要挨骂“你怎么这么小气”。婚前把丑话摊开虽然当时红半分钟脸，总比婚后天天睡不着觉强一万倍。",
+    ],
+    reasoning: "样片推演：反驳“装糊涂保和气”，指出婚前不敢对齐账目往往会在婚后关键资金缺口时彻底引爆信任。",
+  },
+  {
+    seat: trumpSeat,
+    replyTo: tongSeat,
+    thesis: "完全赞同两边留台阶，用婚房折算和嫁妆回流一样能把筹码稳稳锁进小家。",
+    paragraphs: [
+      "@童锦程 和 @第一性原理，你们俩其实能撮合成一笔绝佳交易！我说得再对不过：根本不用拿律师合同吓唬老丈人，聪明的谈判靠动作设计锁死筹码：男方彩礼按礼节风光送过去，女方同步拿同等价值的嫁妆或者回流资金直接进新房账户、进联名卡！",
+      "这叫体面又稳当的等价对冲！老丈人面子撑足了，姑娘底气攒够了，钱也一分没流出你们小家庭的盘子。谁要是在这一步支支吾吾只进不出，那说明对方压根没打算按平等合伙人的规矩跟你过日子，这张桌子直接掀了也不亏！",
+    ],
+    reasoning: "样片推演：撮合“人情体面”与“资金留小家”，用嫁妆等额回流替代纸面冷合同，兼顾长辈面子与小家筹码。",
+  },
+  {
+    seat: fpSeat,
+    replyTo: fengBetrothalSeat,
+    thesis: "我完全赞同先把账对齐，资金不流出小家庭防风险池，是普通人唯一的底线。",
+    paragraphs: [
+      "@峰哥，你说到点子上了，咱俩在最终底线上完全一致：普通打工家庭的抗风险额度就这么大，不管外面裹着多好看的礼节和台阶，这十几万要么折成婚房资产，要么锁进夫妻共同应急账户。",
+      "落地其实一点都不拧巴：提前让小两口在私底下把这笔硬账对齐——礼节场上照样风风光光走过场，转身钱落进小家共用储蓄池当压舱石。先把底层账本算清，再去把面子做足，这样既不伤感情，也不会把日子过崩。",
+    ],
+    reasoning: "样片推演：回应并收束双方分歧，给出“私下对齐资金去向 + 公开做足礼节”的两步落地解法。",
+  },
+].map(({ seat, replyTo, thesis, paragraphs, reasoning }, index) => ({
+  id: `demo-caili-turn-${index + 1}`,
+  seq: index + 1,
+  round_no: index < betrothalSeats.length ? 1 : 2,
+  speaker_id: seat.id,
+  speaker_name: seat.name,
+  speaker_lens: seat.lens,
+  reply_to_speaker_name: replyTo.name,
+  provider_id: "demo",
+  provider_label: "内置样片",
+  model: "演示发言",
+  status: "succeeded",
+  content: `[核心观点] ${thesis}\n\n${paragraphs.join("\n\n")}`,
+  reasoning,
+  latency_ms: 0,
+  error_note: null,
+  created_at: "",
+}));
+
+export const COUNCIL_BETROTHAL_SAMPLE: CouncilSessionDetail = {
+  id: "demo-betrothal-caili",
+  topic: betrothalTopic,
+  context: betrothalContext,
+  status: "completed",
+  max_rounds: 2,
+  reasoning_depth: "balanced",
+  discussion_mode: "debate",
+  opening_enabled: true,
+  opening: {
+    status: "succeeded",
+    text: "普通人结婚卡在十几万彩礼上，两边都在犯难：这笔钱究竟是给小家庭攒的抗风险备用金，还是掏空男方底气的单向支出？到底该优先顾全长辈体面、情感心意，还是把资金归属白纸黑字算清楚？各位可自由切入，也可先拆掉题目里的默认前提。",
+  },
+  can_resume: false,
+  current_round: 2,
+  current_speaker_id: null,
+  current_speaker_name: null,
+  participants: betrothalParticipants,
+  messages: betrothalMessages,
+  error_note: null,
+  moderator_route: moderator,
+  summary: {
+    status: "succeeded",
+    verdict: "普通人聊彩礼，往往把“怕吃亏”和“怕没保障”拧成一团互相扯皮。钱只要真能留在小家庭防风险，礼节多走一步不亏；要是只进不出变成一次性抽血，越体面越危险。",
+    divergences: [
+      {
+        title: "彩礼重在人情台阶，还是该先算死账？",
+        sides: [
+          { speakers: [tongSeat.name], stance: "带着对赌协议上门提亲太伤和气，先靠自觉把体面台阶递到位，再看对方会不会主动把实惠带回小家。" },
+          { speakers: [fengBetrothalSeat.name, fpSeat.name], stance: "怕尴尬不把资金归属聊透，婚后缺钱用时才最伤感情，婚前就得把钱去哪儿说明白。" },
+        ],
+        crux: "遇到分歧时，是赌对方婚后自觉回流，还是提前挑明资金去向与支配权？",
+      },
+      {
+        title: "遇到高开要价，直接翻脸还是结构对冲？",
+        sides: [
+          { speakers: [trumpSeat.name], stance: "高开只是谈判锚点，别急着翻脸，用“减现金+进联名卡+嫁妆回流”把筹码锁进小家。" },
+          { speakers: [fpSeat.name], stance: "不管包装成什么形式，唯一底线只有一个：不能造成小家庭抗风险现金流净流失。" },
+        ],
+        crux: "当对方长辈习惯只收不回流时，是接受结构性折中，还是果断止损？",
+      },
+    ],
+    consensuses: [
+      "彩礼不该变成考人性的心理考试，拿着“不借债给钱就是不爱”当测试题，往往是最危险的信号。",
+      "普通打工家庭攒首付已经到极限，钱无论走什么流程，最终留在小家庭共同抗风险池子里才算双赢。",
+      "先由小两口私下把账和退路对齐，再在两家父母面前做足体面过场，远比在酒桌上硬碰硬聪明得多。",
+    ],
+    questions: [
+      "如果对方嘴上说“这钱就是走个过场”，但一提存进你们俩联名账户就不肯松口，这婚你还敢接吗？",
+      "要是这十几万掏出去以后，接下来两年你都不敢生病也不敢辞职换工作，这笔体面到底值不值？",
+      "你们小两口私底下有没有能力先统一口径，各自回去说服父母，而不是把对方推到前面当恶人？",
+    ],
+    route: moderator,
+  },
+  created_at: "",
+  updated_at: "",
+  finished_at: null,
+};
+
+export type CouncilDemoSampleKey = "betrothal" | "anxiety";
+
+export const COUNCIL_DEMO_SAMPLES: ReadonlyArray<{
+  key: CouncilDemoSampleKey;
+  shortLabel: string;
+  detail: CouncilSessionDetail;
+}> = [
+  { key: "betrothal", shortLabel: "彩礼与婚姻局", detail: COUNCIL_BETROTHAL_SAMPLE },
+  { key: "anxiety", shortLabel: "不上班焦虑局", detail: COUNCIL_DEMO_SAMPLE },
+];

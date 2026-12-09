@@ -25,8 +25,13 @@ const {
   togglePresetSeat,
   validateDraftInput,
 } = await importSource("../src/ai-council-model.ts");
-const { COUNCIL_DEMO_SAMPLE: demo, COUNCIL_MODE_GUIDE: modes, COUNCIL_QUICK_STARTERS: starters } =
-  await importSource("../src/council-demo-sample.ts");
+const {
+  COUNCIL_BETROTHAL_SAMPLE: betrothalDemo,
+  COUNCIL_DEMO_SAMPLE: demo,
+  COUNCIL_DEMO_SAMPLES: demoSamples,
+  COUNCIL_MODE_GUIDE: modes,
+  COUNCIL_QUICK_STARTERS: starters,
+} = await importSource("../src/council-demo-sample.ts");
 
 const approved = [
   "socrates", "zhuangzi", "nietzsche", "kant", "first-principles", "pragmatism",
@@ -38,38 +43,45 @@ const presets = demo.participants.map(({ preset_id, name, lens }) => ({ id: pres
 const routes = [{ id: "default" }, { id: "alternate" }];
 const squad = { preset_ids: presets.map((preset) => preset.id) };
 
-test("sample and all four starters reference registered public personas", () => {
+test("sample and all five starters reference registered public personas", () => {
   assert.equal(new Set(modes.map((mode) => mode.id)).size, 4);
   assert.equal(demo.topic, "中国人为什么不上班就会焦虑？");
   assert.deepEqual(demo.participants.map((item) => item.preset_id), ["socrates", "zhuangzi", "elon-musk", "feng-ge"]);
   assert.deepEqual(starters[0].presetIds, demo.participants.map((item) => item.preset_id));
-  assert.equal(starters.length, 4);
-  assert.deepEqual(starters.map((starter) => starter.mode), ["debate", "redteam", "debate", "decision"]);
+  assert.equal(starters.length, 5);
+  assert.deepEqual(starters.map((starter) => starter.mode), ["debate", "debate", "redteam", "debate", "decision"]);
   assert(starters.every((starter) => starter.presetIds.length === 4 && starter.presetIds.every((id) => approved.includes(id))));
-  const rounds = groupMessagesByRound(demo.messages);
-  assert.deepEqual(rounds.map(({ roundNo, items }) => [roundNo, items.length]), [[1, 4], [2, 4]]);
-  for (const { items } of rounds) {
-    assert.deepEqual(items.map((item) => item.speaker_id), demo.participants.map((seat) => seat.id));
-    for (const turn of items) {
-      assert(turn.reasoning?.startsWith("样片推演"));
-      assert(demo.participants.some((seat) => seat.name === turn.reply_to_speaker_name && seat.id !== turn.speaker_id));
-      assert(turn.content.includes(`@${turn.reply_to_speaker_name}`));
+  assert.equal(demoSamples.length, 2);
+  for (const sample of [demo, betrothalDemo]) {
+    const rounds = groupMessagesByRound(sample.messages);
+    assert.deepEqual(rounds.map(({ roundNo, items }) => [roundNo, items.length]), [[1, 4], [2, 4]]);
+    for (const { items } of rounds) {
+      assert.deepEqual(items.map((item) => item.speaker_id), sample.participants.map((seat) => seat.id));
+      for (const turn of items) {
+        assert(turn.reasoning?.startsWith("样片推演"));
+        assert(sample.participants.some((seat) => seat.name === turn.reply_to_speaker_name && seat.id !== turn.speaker_id));
+        assert(turn.content.includes(`@${turn.reply_to_speaker_name}`));
+      }
     }
   }
 });
 
-test("demo produces both structured clashes and active consensus focus", () => {
-  const conflicts = extractStageConflicts(demo);
-  const consensuses = extractStageConsensuses(demo);
-  assert.equal(conflicts.length, 2);
-  assert.equal(consensuses.length, 3);
-  assert.equal(demo.summary.questions.length, 3);
+test("both demos produce structured clashes and active consensus focus", () => {
+  for (const sample of [demo, betrothalDemo]) {
+    const conflicts = extractStageConflicts(sample);
+    const consensuses = extractStageConsensuses(sample);
+    assert.equal(conflicts.length, 2);
+    assert.equal(consensuses.length, 3);
+    assert.equal(sample.summary.questions.length, 3);
+    assert(conflicts.every(({ left, right }) => left.speakerIds.length && right.speakerIds.length));
+    const interactions = new Set(sample.messages.map((message) => detectTurnInteractions(message, sample.participants)?.kind));
+    assert(interactions.has("clash"));
+    assert(interactions.has("echo"));
+  }
   assert.deepEqual(demo.summary.divergences.map(({ sides }) => sides.map(({ speakers }) => speakers[0])),
     [["庄子", "马斯克"], ["苏格拉底", "峰哥"]]);
-  assert(conflicts.every(({ left, right }) => left.speakerIds.length && right.speakerIds.length));
-  const interactions = new Set(demo.messages.map((message) => detectTurnInteractions(message, demo.participants)?.kind));
-  assert(interactions.has("clash"));
-  assert(interactions.has("echo"));
+  assert.deepEqual(betrothalDemo.participants.map((item) => item.preset_id),
+    ["tong-jincheng", "feng-ge", "donald-trump", "first-principles"]);
 });
 
 test("a preview retains its full thesis and its full final source paragraph", () => {

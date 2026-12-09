@@ -48,7 +48,7 @@
 | **科技顶流辩论局**（辩论） | 马斯克、特朗普、卡帕西、伊利亚 | AGI 到底会不会来，还是硅谷包装出来的最大造神故事？算力派、工程派、研究派和商业博弈派当面互拆。 |
 | **大厂 vs 单干决策局**（决策） | 黄仁勋、马斯克、特朗普、峰哥 | 存了点钱，该留在大厂苟着拿稳定工资，还是拉个小团队出来搏一把？现场帮你算现金流、试水门槛和退路。 |
 
-其中**「不上班焦虑局」**已经内置完整可交互样片，不填任何 API Key 就能把圆桌、分歧弧线、深色总结和共识视角全点一遍。
+其中**「彩礼与婚姻局」**（童锦程 × 峰哥 × 特朗普 × 第一性原理）与**「不上班焦虑局」**均已内置完整可交互样片，不填任何 API Key 就能把圆桌分歧、长发言交锋、深色总结和共识连线全点一遍；内置 20 个席位与多模型编排 Prompt 也已同步强化“真人声口”与反 AI 腔规则。
 
 ---
 
@@ -58,7 +58,13 @@
 聊长了最烦翻几千字记录找重点。点顶上的「分歧」，桌上直接连出红蓝弧线标清双方立场；切到「共识」看绿色连线。翻正文时右下角有悬浮圆桌窗随时对照，手机端也会自动排成竖椭圆。
 
 <p align="center">
-<a href="docs/screenshots/06-mobile-roundtable.png"><img src="docs/screenshots/06-mobile-roundtable.png" alt="手机端竖椭圆圆桌与绿色共识连线" width="280"></a>
+<a href="docs/screenshots/07-mobile-caili-roundtable.png"><img src="docs/screenshots/07-mobile-caili-roundtable.png" alt="手机端彩礼与婚姻局圆桌分歧连线" width="240"></a>
+<a href="docs/screenshots/08-mobile-caili-turns.png"><img src="docs/screenshots/08-mobile-caili-turns.png" alt="手机端人物发言与去AI味对话" width="240"></a>
+<a href="docs/screenshots/09-mobile-caili-summary-dark.png"><img src="docs/screenshots/09-mobile-caili-summary-dark.png" alt="手机端深色模式主持人收敛总结" width="240"></a>
+</p>
+
+<p align="center">
+更多手机实机界面：<a href="docs/screenshots/10-mobile-caili-consensus.png">绿色共识视角</a> · <a href="docs/screenshots/11-mobile-caili-models.png">婚恋彩礼局与底模分配</a> · <a href="docs/screenshots/12-mobile-caili-topic.png">免 Key 样片切换与议题</a> · <a href="docs/screenshots/06-mobile-roundtable.png">不上班焦虑局竖椭圆圆桌</a>
 </p>
 
 ### 主持人：开场不带节奏，收场直接摆 VS 擂台
@@ -113,7 +119,7 @@ npm run build
 python server.py
 ```
 
-启动后浏览器打开终端打印出的本机地址（默认端口 `8765`），点右上角**「精选演示样片」**就能免配置先玩上面那局不上班焦虑局。
+启动后浏览器打开终端打印出的本机地址（默认端口 `8765`），点右上角**「精选演示样片」**（或直接打开 `/#demo`）就能免配置切换体验**「彩礼与婚姻局」**与**「不上班焦虑局」**两套内置样片。
 
 > 可用 `--host`、`--port` 或环境变量 `HOST`、`PORT` 改监听地址；本地 SQLite 数据默认存在 `data/`，可用 `ROUNDTABLE_DATA_DIR` 修改。
 

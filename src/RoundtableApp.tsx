@@ -41,8 +41,11 @@ import {
 import { CouncilSummaryCard } from "./CouncilSummaryCard";
 import { CouncilTurnCard } from "./CouncilTurnCard";
 import {
+  COUNCIL_BETROTHAL_SAMPLE,
   COUNCIL_DEMO_SAMPLE,
+  COUNCIL_DEMO_SAMPLES,
   COUNCIL_QUICK_STARTERS,
+  type CouncilDemoSampleKey,
   type CouncilQuickStarter,
 } from "./council-demo-sample";
 import { PersonaDistillDialog } from "./PersonaDistillDialog";
@@ -113,6 +116,13 @@ function formatShortTime(iso: string | null | undefined): string {
   return `${mm}-${dd} ${hh}:${mi}`;
 }
 
+function readHashDemoKey(): CouncilDemoSampleKey | null {
+  const raw = window.location.hash.replace(/^#/, "");
+  if (raw === "demo" || raw === "demo=betrothal") return "betrothal";
+  if (raw === "demo=anxiety") return "anxiety";
+  return null;
+}
+
 function readHashSessionId(): string {
   const raw = window.location.hash.replace(/^#/, "");
   const match = /^s=(council-[0-9a-f]{32})$/.exec(raw);
@@ -172,7 +182,8 @@ export function RoundtableApp({ theme, onToggleTheme }: RoundtableAppProps) {
   const [expandedReasoning, setExpandedReasoning] = useState<Record<string, boolean>>({});
   const [readingMode, setReadingMode] = useState<CouncilReadingMode>("compact");
   const [expandedTurns, setExpandedTurns] = useState<Record<string, boolean>>({});
-  const [viewingDemo, setViewingDemo] = useState(() => window.location.hash === "#demo");
+  const [viewingDemo, setViewingDemo] = useState(() => readHashDemoKey() !== null);
+  const [demoSampleKey, setDemoSampleKey] = useState<CouncilDemoSampleKey>(() => readHashDemoKey() ?? "betrothal");
   const [demoSummary, setDemoSummary] = useState(false);
   const [demoDraft, setDemoDraft] = useState("");
   const [guideOpen, setGuideOpen] = useState(false);
@@ -687,15 +698,17 @@ export function RoundtableApp({ theme, onToggleTheme }: RoundtableAppProps) {
     if (submitError) setSubmitError("");
   };
 
-  const handleOpenDemoSample = () => {
+  const handleOpenDemoSample = (key: CouncilDemoSampleKey = demoSampleKey) => {
     setViewingDemo(true);
+    setDemoSampleKey(key);
     setDemoSummary(false);
     setStageCollapsed(false);
     setSelectedId("");
-    window.history.replaceState(null, "", "#demo");
+    window.history.replaceState(null, "", key === "anxiety" ? "#demo=anxiety" : "#demo");
     window.scrollTo(0, 0);
     setExpandedTurns({});
     setExpandedReasoning({});
+    setDemoDraft("");
     setFloatingStageOpen(false);
     setMobileHistoryOpen(false);
   };
@@ -766,7 +779,9 @@ export function RoundtableApp({ theme, onToggleTheme }: RoundtableAppProps) {
   }, []);
 
   const isDemoView = !selectedId && viewingDemo;
-  const activeDetail = isDemoView ? COUNCIL_DEMO_SAMPLE : session;
+  const activeDemoDetail =
+    demoSampleKey === "anxiety" ? COUNCIL_DEMO_SAMPLE : COUNCIL_BETROTHAL_SAMPLE;
+  const activeDetail = isDemoView ? activeDemoDetail : session;
 
   useEffect(() => {
     if (!activeDetail) setFloatingStageOpen(false);
@@ -845,7 +860,7 @@ export function RoundtableApp({ theme, onToggleTheme }: RoundtableAppProps) {
           </div>
           <div className="app-header-actions">
             {!isDemoView && (
-              <button type="button" className="app-demo-button" data-testid="demo-open" onClick={handleOpenDemoSample}>
+              <button type="button" className="app-demo-button" data-testid="demo-open" onClick={() => handleOpenDemoSample()}>
                 <Eye size={15} aria-hidden="true" />
                 <span>精选演示样片</span>
               </button>
@@ -1062,7 +1077,7 @@ export function RoundtableApp({ theme, onToggleTheme }: RoundtableAppProps) {
                       抛给圆桌的问题
                     </label>
                     <div className="ai-council-field-tools">
-                      <button type="button" className="ai-council-text-toggle" onClick={handleOpenDemoSample}>
+                      <button type="button" className="ai-council-text-toggle" onClick={() => handleOpenDemoSample()}>
                         <Eye size={13} aria-hidden="true" />
                         <span>示例</span>
                       </button>
@@ -1269,20 +1284,30 @@ export function RoundtableApp({ theme, onToggleTheme }: RoundtableAppProps) {
                     <span className="ai-council-demo-banner-copy">
                       <Eye size={15} aria-hidden="true" />
                       <strong>精选演示样片</strong>
-                      <span className="app-demo-label">Demo Sample</span>
+                      <span className="app-demo-label">免 Key 可玩</span>
                     </span>
-                    <div className="ai-council-demo-banner-actions" role="group" aria-label="演示视图">
-                      <Button type="button" size="2" variant={demoSummary ? "soft" : "solid"} aria-pressed={!demoSummary}
-                        data-testid="demo-stage" onClick={() => setDemoSummary(false)}>
-                        圆桌沙盘
-                      </Button>
+                    <div className="ai-council-demo-banner-actions" role="group" aria-label="切换样片话题">
+                      {COUNCIL_DEMO_SAMPLES.map((sample) => (
+                        <Button
+                          key={sample.key}
+                          type="button"
+                          size="2"
+                          variant={demoSampleKey === sample.key ? "solid" : "soft"}
+                          color={demoSampleKey === sample.key ? "iris" : "gray"}
+                          aria-pressed={demoSampleKey === sample.key}
+                          data-testid={`demo-topic-${sample.key}`}
+                          onClick={() => handleOpenDemoSample(sample.key)}
+                        >
+                          {sample.shortLabel}
+                        </Button>
+                      ))}
                       <Button type="button" size="2" variant={demoSummary ? "solid" : "soft"} aria-pressed={demoSummary}
-                        data-testid="demo-summary" onClick={() => setDemoSummary(true)}>
-                        主持人总结
+                        data-testid="demo-summary" onClick={() => setDemoSummary((v) => !v)}>
+                        {demoSummary ? "返回圆桌" : "只看总结"}
                       </Button>
                       <Button type="button" size="2" variant="ghost" color="gray" onClick={() => { setViewingDemo(false); writeHashSessionId(""); }}>
                         <ArrowLeft size={13} aria-hidden="true" />
-                        退出样片
+                        退出
                       </Button>
                     </div>
                   </div>
@@ -1682,7 +1707,7 @@ export function RoundtableApp({ theme, onToggleTheme }: RoundtableAppProps) {
         onDeleteCustomPersona={(p) => setDeletePersonaTarget(p)}
         />
 
-      <CouncilGuideDialog open={guideOpen} onOpenChange={setGuideOpen} onOpenDemoSample={handleOpenDemoSample} />
+      <CouncilGuideDialog open={guideOpen} onOpenChange={setGuideOpen} onOpenDemoSample={() => handleOpenDemoSample()} />
 
       <PersonaDistillDialog
         open={distillOpen}
