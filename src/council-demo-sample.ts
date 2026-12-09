@@ -413,7 +413,7 @@ export const COUNCIL_BETROTHAL_SAMPLE: CouncilSessionDetail = {
     verdict: "普通人谈彩礼谈崩，多半是因为一边怕吃亏、一边怕没保障，又都不好意思直说。钱只要最后还留在小两口手里过日子，面子做足一点不亏；要是只进不出把一家掏空，场面再好看以后也得吵。",
     divergences: [
       {
-        title: "先顾两边面子，还是婚前把钱算清楚？",
+        title: "谈彩礼是先给面子，还是先把钱说清楚？",
         sides: [
           { speakers: [tongSeat.name], stance: "提亲就拿协议防离婚太伤感情，男方先大方给足面子，私下靠小两口默契把钱带回小家。" },
           { speakers: [fengBetrothalSeat.name, fpSeat.name], stance: "怕尴尬装糊涂最容易翻车，婚前不把钱归谁管、留不留小家说清楚，婚后缺钱了更伤感情。" },
