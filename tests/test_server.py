@@ -28,7 +28,7 @@ class SettingsTest(unittest.TestCase):
             config = load_settings(root, {"DEEPSEEK_API_KEY": "dev", "ROUNDTABLE_VISION_ROUTE": "hosted"})
             self.assertEqual([r["id"] for r in config["routes"]], ["local", "hosted"])
             self.assertEqual(config["seat_routes"]["socrates"], "hosted")
-            self.assertEqual(config["vision"]["model"], "deepseek-flash")
+            self.assertEqual(config["vision"]["model"], "deepseek-chat")
 
 
 class ServerTestBase(unittest.TestCase):

@@ -11,7 +11,7 @@
       "id": "hosted",
       "label": "DeepSeek",
       "base_url": "https://api.deepseek.com/v1",
-      "model": "deepseek-flash",
+      "model": "deepseek-chat",
       "key_env": "DEEPSEEK_API_KEY"
     }
   ],
